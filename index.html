@@ -4732,23 +4732,154 @@
   </main>
 
   <script>
-function setFontScale(s){document.documentElement.style.setProperty('--font-scale',s);localStorage.setItem('ssc_font',s);}
-function setTheme(c){document.body.className=c;localStorage.setItem('ssc_theme',c);}
-function openView(id,skip){document.querySelectorAll('.view-section').forEach(function(e){e.classList.remove('active');});var t=document.getElementById('view_'+id);if(t){t.classList.add('active');window.scrollTo(0,0);if(!skip){var h=t.getAttribute('data-hash')||'';history.replaceState(null,'',h?'#'+h:window.location.pathname);}}}
-function switchTab(c,n,b){var s=document.getElementById('view_ch_'+c);if(!s)return;s.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});s.querySelectorAll('.tab-panel').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=document.getElementById('tab_'+c+'_'+n);if(p)p.classList.add('active');}
-function toggleRecall(c,b){var e=document.getElementById('vtext_'+c),f=e.getAttribute('data-full');if(b.dataset.masked==='1'){e.textContent=f;b.textContent='Hide Words (Memory Recall)';b.dataset.masked='0';}else{e.textContent=f.split(' ').map(function(w,i){return(i%3===1&&w.length>3)?'_____':w;}).join(' ');b.textContent='Show Full Verse';b.dataset.masked='1';}}
-function updateRhythm(c){var bs=document.querySelectorAll('input[data-day-ch="'+c+'"]'),d=0,st={};bs.forEach(function(x){st[x.dataset.dayNum]=x.checked;if(x.checked)d++;});localStorage.setItem('ssc_rhythm_'+c,JSON.stringify(st));var l=document.getElementById('rhythm_lbl_'+c),r=document.getElementById('rhythm_bar_'+c);if(l)l.textContent=d+' of 4 Days Completed';if(r)r.style.width=(d*25)+'%';document.querySelectorAll('[data-prog-badge="'+c+'"]').forEach(function(g){g.textContent=d===4?'Completed':d+'/4 Days';});}
-function toggleTodo(x){localStorage.setItem('ssc_todo_'+x.dataset.todoKey,x.checked?'1':'0');}
-function addPersonalPlan(c){var w=document.getElementById('wt_when_'+c),t=document.getElementById('wt_then_'+c);if(!w.value.trim()||!t.value.trim())return;var k='ssc_wt_'+c,l=JSON.parse(localStorage.getItem(k)||'[]');l.push({when:w.value.trim(),then:t.value.trim()});localStorage.setItem(k,JSON.stringify(l));w.value='';t.value='';renderPersonalPlans(c);}
-function removePersonalPlan(c,i){var k='ssc_wt_'+c,l=JSON.parse(localStorage.getItem(k)||'[]');l.splice(i,1);localStorage.setItem(k,JSON.stringify(l));renderPersonalPlans(c);}
-function renderPersonalPlans(c){var b=document.getElementById('wt_list_'+c);if(!b)return;var l=JSON.parse(localStorage.getItem('ssc_wt_'+c)||'[]');b.innerHTML=l.map(function(x,i){return '<div class="wt-item"><div><strong>When</strong> '+x.when+' &rarr; <strong>Then</strong> '+x.then+'</div><button class="btn-share-sm" onclick="removePersonalPlan(''+c+'','+i+')">Remove</button></div>';}).join('');}
-function copyText(t,b,o){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent=o;},1800);});}
-function copyChapterLink(c,b){copyText(window.location.origin+window.location.pathname+'#'+c,b,'Share Chapter Link');}
-function shareText(c,i,b){copyText(b.dataset.share+String.fromCharCode(10)+'Read more: '+window.location.origin+window.location.pathname+'#'+c,b,'Copy Insight & Link');}
-function shareRaw(b){copyText(b.dataset.share,b,'Copy Question');}
-function copyAgenda(b){copyText(b.dataset.agenda,b,'Copy Sunday Call Agenda');}
-window.addEventListener('DOMContentLoaded',function(){var t=localStorage.getItem('ssc_theme');if(t)document.body.className=t;var f=localStorage.getItem('ssc_font');if(f)document.documentElement.style.setProperty('--font-scale',f);document.querySelectorAll('[id^="view_ch_"]').forEach(function(s){var c=s.id.replace('view_ch_',''),st=JSON.parse(localStorage.getItem('ssc_rhythm_'+c)||'{}');s.querySelectorAll('input[data-day-ch="'+c+'"]').forEach(function(x){if(st[x.dataset.dayNum])x.checked=true;});updateRhythm(c);renderPersonalPlans(c);});document.querySelectorAll('input[data-todo-key]').forEach(function(x){if(localStorage.getItem('ssc_todo_'+x.dataset.todoKey)==='1')x.checked=true;});var h=window.location.hash.replace('#','').replace('-','_');if(h){if(document.getElementById('view_ch_'+h))openView('ch_'+h,true);else if(document.getElementById('view_'+h))openView(h,true);}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+function setFontScale(s) {
+  document.documentElement.style.setProperty("--font-scale", s);
+  localStorage.setItem("ssc_font", s);
+}
+function setTheme(c) {
+  document.body.className = c;
+  localStorage.setItem("ssc_theme", c);
+}
+function openView(id, skip) {
+  document.querySelectorAll(".view-section").forEach(function(e) {
+    e.classList.remove("active");
+  });
+  var t = document.getElementById("view_" + id);
+  if (t) {
+    t.classList.add("active");
+    window.scrollTo(0, 0);
+    if (!skip) {
+      var h = t.getAttribute("data-hash") || "";
+      history.replaceState(null, "", h ? "#" + h : window.location.pathname);
+    }
+  }
+}
+function switchTab(c, n, b) {
+  var s = document.getElementById("view_ch_" + c);
+  if (!s) return;
+  s.querySelectorAll(".tab-btn").forEach(function(x) { x.classList.remove("active"); });
+  s.querySelectorAll(".tab-panel").forEach(function(x) { x.classList.remove("active"); });
+  b.classList.add("active");
+  var p = document.getElementById("tab_" + c + "_" + n);
+  if (p) p.classList.add("active");
+}
+function toggleRecall(c, b) {
+  var e = document.getElementById("vtext_" + c);
+  var f = e.getAttribute("data-full");
+  if (b.dataset.masked === "1") {
+    e.textContent = f;
+    b.textContent = "Hide Words (Memory Recall)";
+    b.dataset.masked = "0";
+  } else {
+    e.textContent = f.split(" ").map(function(w, i) {
+      return (i % 3 === 1 && w.length > 3) ? "_____" : w;
+    }).join(" ");
+    b.textContent = "Show Full Verse";
+    b.dataset.masked = "1";
+  }
+}
+function updateRhythm(c) {
+  var bs = document.querySelectorAll("input[data-day-ch='" + c + "']");
+  var d = 0;
+  var st = {};
+  bs.forEach(function(x) {
+    st[x.dataset.dayNum] = x.checked;
+    if (x.checked) d++;
+  });
+  localStorage.setItem("ssc_rhythm_" + c, JSON.stringify(st));
+  var l = document.getElementById("rhythm_lbl_" + c);
+  var r = document.getElementById("rhythm_bar_" + c);
+  if (l) l.textContent = d + " of 4 Days Completed";
+  if (r) r.style.width = (d * 25) + "%";
+  document.querySelectorAll("[data-prog-badge='" + c + "']").forEach(function(g) {
+    g.textContent = d === 4 ? "Completed" : d + "/4 Days";
+  });
+}
+function toggleTodo(x) {
+  localStorage.setItem("ssc_todo_" + x.dataset.todoKey, x.checked ? "1" : "0");
+}
+function addPersonalPlan(c) {
+  var w = document.getElementById("wt_when_" + c);
+  var t = document.getElementById("wt_then_" + c);
+  if (!w.value.trim() || !t.value.trim()) return;
+  var k = "ssc_wt_" + c;
+  var l = JSON.parse(localStorage.getItem(k) || "[]");
+  l.push({ when: w.value.trim(), then: t.value.trim() });
+  localStorage.setItem(k, JSON.stringify(l));
+  w.value = "";
+  t.value = "";
+  renderPersonalPlans(c);
+}
+function removePersonalPlan(c, i) {
+  var k = "ssc_wt_" + c;
+  var l = JSON.parse(localStorage.getItem(k) || "[]");
+  l.splice(i, 1);
+  localStorage.setItem(k, JSON.stringify(l));
+  renderPersonalPlans(c);
+}
+function renderPersonalPlans(c) {
+  var b = document.getElementById("wt_list_" + c);
+  if (!b) return;
+  var l = JSON.parse(localStorage.getItem("ssc_wt_" + c) || "[]");
+  b.innerHTML = "";
+  l.forEach(function(x, i) {
+    var row = document.createElement("div");
+    row.className = "wt-item";
+    var txt = document.createElement("div");
+    txt.innerHTML = "<strong>When</strong> " + x.when + " &rarr; <strong>Then</strong> " + x.then;
+    var btn = document.createElement("button");
+    btn.className = "btn-share-sm";
+    btn.textContent = "Remove";
+    btn.onclick = function() { removePersonalPlan(c, i); };
+    row.appendChild(txt);
+    row.appendChild(btn);
+    b.appendChild(row);
+  });
+}
+function copyText(t, b, o) {
+  navigator.clipboard.writeText(t).then(function() {
+    b.textContent = "Copied!";
+    setTimeout(function() { b.textContent = o; }, 1800);
+  });
+}
+function copyChapterLink(c, b) {
+  copyText(window.location.origin + window.location.pathname + "#" + c, b, "Share Chapter Link");
+}
+function shareText(c, i, b) {
+  copyText(b.dataset.share + String.fromCharCode(10) + "Read more: " + window.location.origin + window.location.pathname + "#" + c, b, "Copy Insight & Link");
+}
+function shareRaw(b) {
+  copyText(b.dataset.share, b, "Copy Question");
+}
+function copyAgenda(b) {
+  copyText(b.dataset.agenda, b, "Copy Sunday Call Agenda");
+}
+window.addEventListener("DOMContentLoaded", function() {
+  var t = localStorage.getItem("ssc_theme");
+  if (t) document.body.className = t;
+  var f = localStorage.getItem("ssc_font");
+  if (f) document.documentElement.style.setProperty("--font-scale", f);
+  document.querySelectorAll("[id^='view_ch_']").forEach(function(s) {
+    var c = s.id.replace("view_ch_", "");
+    var st = JSON.parse(localStorage.getItem("ssc_rhythm_" + c) || "{}");
+    s.querySelectorAll("input[data-day-ch='" + c + "']").forEach(function(x) {
+      if (st[x.dataset.dayNum]) x.checked = true;
+    });
+    updateRhythm(c);
+    renderPersonalPlans(c);
+  });
+  document.querySelectorAll("input[data-todo-key]").forEach(function(x) {
+    if (localStorage.getItem("ssc_todo_" + x.dataset.todoKey) === "1") x.checked = true;
+  });
+  var h = window.location.hash.replace("#", "").replace("-", "_");
+  if (h) {
+    if (document.getElementById("view_ch_" + h)) openView("ch_" + h, true);
+    else if (document.getElementById("view_" + h)) openView(h, true);
+  }
+});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function() {});
+}
 </script>
 </body>
 </html>
