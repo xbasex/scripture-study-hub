@@ -588,7 +588,12 @@
     .topic-view .dist-truth { background: var(--cat-soft, var(--accent-soft)); }
     .topic-view .dist-truth span { color: var(--cat, var(--accent)); }
     .topic-view input[type="checkbox"] { accent-color: var(--cat, var(--accent)); }
-  .inline-verse{display:block;margin-top:6px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:6px;font-family:"Lora",Georgia,serif;font-style:italic;font-size:0.93em;line-height:1.55;color:var(--text);}.cur-book-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);border:1.5px solid var(--gold,#B68938);border-radius:14px;padding:14px 18px;margin-bottom:14px;}.book-pill-wrap{display:flex;flex-wrap:wrap;gap:7px;padding:12px 18px 18px;}.book-pill{padding:6px 12px;border-radius:999px;font-size:0.84em;font-weight:700;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);}.book-pill.ready{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);cursor:pointer;}.book-pill.ready:hover{background:var(--accent);color:#FFF;}.book-pill.soon{opacity:0.52;}.search-results-box{display:none;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:16px;margin-bottom:18px;}</style>
+  .inline-verse{display:block;margin-top:6px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:6px;font-family:"Lora",Georgia,serif;font-style:italic;font-size:0.93em;line-height:1.55;color:var(--text);}
+    .install-pop { display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 520px; background: var(--surface); border: 2px solid var(--accent); border-radius: 18px; padding: 16px 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.22); z-index: 999; }
+    .install-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .install-close { background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
+    .install-steps { margin-top: 10px; padding: 10px 12px; background: var(--accent-soft); border-radius: 10px; font-size: 0.9em; color: var(--text); }
+  .cur-book-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--surface);border:1.5px solid var(--gold,#B68938);border-radius:14px;padding:14px 18px;margin-bottom:14px;}.book-pill-wrap{display:flex;flex-wrap:wrap;gap:7px;padding:12px 18px 18px;}.book-pill{padding:6px 12px;border-radius:999px;font-size:0.84em;font-weight:700;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);}.book-pill.ready{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);cursor:pointer;}.book-pill.ready:hover{background:var(--accent);color:#FFF;}.book-pill.soon{opacity:0.52;}.search-results-box{display:none;background:var(--surface);border:1.5px solid var(--accent);border-radius:16px;padding:16px;margin-bottom:18px;}</style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -962,7 +967,44 @@ window.addEventListener("DOMContentLoaded", function() {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function() {});
 }
+
+var deferredInstall = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredInstall = e;
+  showInstallPop();
+});
+function dismissInstall() {
+  localStorage.setItem('ssc_install_dismissed', '1');
+  var p = document.getElementById('installPop');
+  if (p) p.style.display = 'none';
+}
+function triggerNativeInstall() {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function() { dismissInstall(); });
+  }
+}
+function showInstallPop() {
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (isStandalone || localStorage.getItem('ssc_install_dismissed') === '1') return;
+  var pop = document.getElementById('installPop');
+  var body = document.getElementById('installBody');
+  if (!pop || !body) return;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  if (deferredInstall) {
+    body.innerHTML = '<button class="btn-primary" style="width:100%;" onclick="triggerNativeInstall()">Install Scripture Study Companion &rarr;</button>';
+  } else if (isIOS) {
+    body.innerHTML = '<strong>On iPhone / iPad:</strong> Tap the <strong>Share</strong> button (square with arrow) at the bottom of Safari, then scroll down and tap <strong>Add to Home Screen</strong>.';
+  } else {
+    body.innerHTML = '<strong>On Android / Browser:</strong> Tap the <strong>&#8942; Menu</strong> icon in the top corner of your browser, then tap <strong>Add to Home Screen</strong> or <strong>Install App</strong>.';
+  }
+  pop.style.display = 'block';
+}
+window.addEventListener('DOMContentLoaded', function() { setTimeout(showInstallPop, 1800); });
 function filterTestament(t,btn){document.querySelectorAll('.t-pill').forEach(function(b){b.classList.remove('active');});if(btn)btn.classList.add('active');document.querySelectorAll('.book-pill').forEach(function(p){p.style.display=(t==='ALL'||p.getAttribute('data-testament')===t)?'inline-block':'none';});}
 function filterHub(q){var t=(q||'').toLowerCase().trim(),box=document.getElementById('searchResults');if(!box)return;if(!t){box.style.display='none';box.innerHTML='';return;}var hits=[];document.querySelectorAll('[data-search]').forEach(function(el){if(el.getAttribute('data-search').toLowerCase().indexOf(t)!==-1){var c=el.cloneNode(true);c.style.display='flex';c.style.marginBottom='10px';hits.push(c);}});box.style.display='block';box.innerHTML='<div style="font-weight:700;margin-bottom:10px;color:var(--accent);">Search Results ('+hits.length+')</div>';if(!hits.length){box.innerHTML+='<p class="muted" style="margin:0;">No matching chapters or topics found.</p>';}else{hits.forEach(function(h){box.appendChild(h);});}}</script>
+<div id="installPop" class="install-pop"><div class="install-top"><div style="display:flex;align-items:center;gap:10px;"><span class="brand-icon">&#10013;</span><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
 </body>
 </html>
