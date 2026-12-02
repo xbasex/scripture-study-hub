@@ -641,9 +641,17 @@
         </div>
       </details>
 
-      <h3 class="section-title">Scripture Studies by Book</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:26px 0 12px;">
+        <h3 class="section-title" style="margin:0;">Scripture Studies by Book</h3>
+        <div class="testament-bar">
+          <button class="t-pill active" onclick="filterTestament('ALL', this)">All Books</button>
+          <button class="t-pill" onclick="filterTestament('OT', this)">Old Testament</button>
+          <button class="t-pill" onclick="filterTestament('NT', this)">New Testament</button>
+        </div>
+      </div>
+      <div id="otEmptyNote" class="day-card" style="display:none;text-align:center;color:var(--muted);">Old Testament studies are coming soon. New Testament studies are ready below!</div>
       
-    <details class="shelf" open>
+    <details class="shelf book-shelf" data-testament="NT" open>
       <summary class="shelf-head">
         <span>Book of Romans <small>(16 Chapters)</small></span>
       </summary>
@@ -828,86 +836,109 @@
 
       <h3 class="section-title">Browse Surfacing Topics by Real-World Pressure</h3>
       
-    <div class="issue-block">
-      <h4 class="issue-heading">Truth, Culture &amp; Standing Firm</h4>
+    <details class="shelf topic-shelf">
+      <summary class="shelf-head">
+        <span>Truth, Culture &amp; Standing Firm <small>(5 Studies)</small></span>
+      </summary>
       <div class="topic-grid">
         <button class="topic-pill-card" onclick="openView('tp_topic_confessing_christ_today')">
           <span class="tp-ref">Romans 10:9&ndash;17</span>
           <span class="tp-title">Confessing Christ Publicly in a &#x27;Keep Your Faith Private&#x27; Culture</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_inward_heart')">
           <span class="tp-ref">Romans 2:13&ndash;29</span>
           <span class="tp-title">Inward Heart Obedience vs. Outward Badges</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_renewed_mind_in_culture')">
           <span class="tp-ref">Romans 12:1&ndash;2</span>
           <span class="tp-title">Resisting Cultural Conformity &amp; Renewing Your Mind</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_standing_unashamed')">
           <span class="tp-ref">Romans 1:16&ndash;17</span>
           <span class="tp-title">Standing Unashamed of the Whole Gospel</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_suppressing_truth')">
           <span class="tp-ref">Romans 1:18&ndash;32</span>
           <span class="tp-title">What Happens When a Culture Suppresses Truth?</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button></div>
-    </div>
-    <div class="issue-block">
-      <h4 class="issue-heading">Freedom From Sin, Law &amp; Assurance</h4>
+    </details>
+    <details class="shelf topic-shelf">
+      <summary class="shelf-head">
+        <span>Freedom From Sin, Law &amp; Assurance <small>(7 Studies)</small></span>
+      </summary>
       <div class="topic-grid">
         <button class="topic-pill-card" onclick="openView('tp_topic_biblical_faith')">
           <span class="tp-ref">Romans 4:18&ndash;25</span>
           <span class="tp-title">Biblical Faith vs. Wishful Thinking &amp; Modern Manifesting</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_grace_and_obedience')">
           <span class="tp-ref">Romans 6:1&ndash;23</span>
           <span class="tp-title">Grace Does Not Excuse Sin &mdash; Dead to Sin &amp; Alive to God</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_justification_faith')">
           <span class="tp-ref">Romans 3:20&ndash;28 &amp; 4:1&ndash;8</span>
           <span class="tp-title">Why Good Works Cannot Save &amp; How Christ Justifies</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_law_and_indwelling_sin')">
           <span class="tp-ref">Romans 7:7&ndash;25</span>
           <span class="tp-title">Why Good Rules Can&#x27;t Change a Human Heart</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_sovereign_mercy')">
           <span class="tp-ref">Romans 9:6&ndash;24</span>
           <span class="tp-title">God&#x27;s Sovereign Mercy vs. Modern Ideas of Fairness</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_suffering_endurance')">
           <span class="tp-ref">Romans 5:3&ndash;5</span>
           <span class="tp-title">Why God Allows Hardship &amp; How Endurance Is Forged</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_suffering_and_glory')">
           <span class="tp-ref">Romans 8:18&ndash;39</span>
           <span class="tp-title">Why Creation Groans &amp; How Believers Stand Unshaken</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button></div>
-    </div>
-    <div class="issue-block">
-      <h4 class="issue-heading">Government, Conscience &amp; Church Life</h4>
+    </details>
+    <details class="shelf topic-shelf">
+      <summary class="shelf-head">
+        <span>Government, Conscience &amp; Church Life <small>(5 Studies)</small></span>
+      </summary>
       <div class="topic-grid">
         <button class="topic-pill-card" onclick="openView('tp_topic_bearing_with_weak_and_mission')">
           <span class="tp-ref">Romans 15:1-21</span>
           <span class="tp-title">Building Up Others Instead of Pleasing Ourselves</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_christian_and_government')">
           <span class="tp-ref">Romans 13:1&ndash;7</span>
           <span class="tp-title">Christ&#x27;s Lordship &amp; Governing Authorities Today</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_conscience_and_disputable_matters')">
           <span class="tp-ref">Romans 14:1&ndash;23</span>
           <span class="tp-title">Christian Conscience &amp; Unity in an Outraged Culture</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_gentile_humility_and_israel')">
           <span class="tp-ref">Romans 11:17&ndash;24</span>
           <span class="tp-title">Spiritual Pride, Antisemitism &amp; the Olive Tree Warning</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button>
         <button class="topic-pill-card" onclick="openView('tp_topic_guarding_against_dividers')">
           <span class="tp-ref">Romans 16:17-20</span>
           <span class="tp-title">Spotting Smooth-Talking Dividers &amp; Guarding Sound Doctrine</span>
+          <span class="tp-cta">Explore Study &rarr;</span>
         </button></div>
-    </div>
+    </details>
     </section>
 
     
