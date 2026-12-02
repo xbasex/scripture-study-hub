@@ -520,6 +520,14 @@
       margin-top: 18px;
     }
     .muted { color: var(--muted); font-size: 0.9em; }
+
+    .search-box { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1em; margin-bottom: 18px; }
+    .group-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+    .group-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .group-row input { flex: 1; min-width: 160px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92em; }
+    .group-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.8em; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.06em; }
+    .app-footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); text-align: center; font-size: 0.86em; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .footer-link { background: none; border: none; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; font-size: 1em; }
   </style>
 </head>
 <body>
@@ -556,6 +564,40 @@
         <span class="spot-prog" data-prog-badge="rom6">0/4 Days Done</span>
       </div>
     </div>
+
+      <input type="search" id="hubSearch" class="search-box" placeholder="Search chapters, verses, Greek words, or life topics..." oninput="filterHub(this.value)">
+
+      <div class="group-card">
+        <div id="groupLoggedOut">
+          <strong>Private Study Group &amp; Sunday Call</strong>
+          <p class="muted" style="margin:4px 0 0;">Join a small group with a 6-letter code or create a private room for your Sunday call.</p>
+          <div class="group-row">
+            <input type="text" id="joinCodeInput" maxlength="6" placeholder="Enter 6-letter code" style="text-transform:uppercase;">
+            <button class="btn-primary" onclick="joinGroupCode()">Join Group</button>
+            <button class="btn-secondary" onclick="document.getElementById('createGroupForm').style.display='flex'">Create Group</button>
+          </div>
+          <div class="group-row" id="createGroupForm" style="display:none;">
+            <input type="text" id="newGrpName" placeholder="Group Name">
+            <input type="text" id="newGrpTime" placeholder="Call Time (e.g., Sundays 9 AM)">
+            <input type="url" id="newGrpLink" placeholder="Zoom / Meet URL">
+            <button class="btn-primary" onclick="createStudyGroup()">Save &amp; Generate Code</button>
+          </div>
+        </div>
+        <div id="groupLoggedIn" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span class="group-badge" id="activeGrpCode">CODE</span>
+              <strong style="margin-left:8px;" id="activeGrpName">Study Group</strong>
+              <div class="muted" id="activeGrpTime" style="margin-top:3px;"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a id="activeGrpCallBtn" href="#" target="_blank" class="btn-primary" style="text-decoration:none;">Join Sunday Call &rarr;</a>
+              <button class="btn-share-sm" onclick="copyGroupInvite(this)">Copy Invite Link</button>
+              <button class="btn-share-sm" onclick="leaveStudyGroup()">Leave</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <details class="start-here">
         <summary>New Here? How This Study Companion Works (3-Step Rhythm)</summary>
@@ -938,6 +980,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why does Paul say every human being is &#x27;without excuse&#x27; regarding God&#x27;s eternal power and divine nature (v. 20)?</li><li>Look at verses 21&ndash;23: what are the very first two steps downward before a society ever falls into outward moral chaos?</li><li>In verse 32, why is applauding and approving sin even more revealing than committing it in a moment of weakness?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 1', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -1123,6 +1166,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>According to verse 4, what is the true purpose of God&#x27;s kindness, forbearance, and patience toward us?</li><li>Why is it dangerous to measure our spiritual health by how much Scripture we know rather than how much we obey (v. 13)?</li><li>In verses 28&ndash;29, what distinguishes an outward religious label from true inward transformation by the Spirit?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 2', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -1308,6 +1352,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>According to verse 20, what is the actual purpose of God&#x27;s Law if no human being can be declared righteous by keeping it?</li><li>In verses 25&ndash;26, how does the cross prove that God is both completely just (punishing sin) and the justifier of those who trust Jesus?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 3', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -1493,6 +1538,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why does Paul emphasize in verse 5 that God &#x27;justifies the ungodly&#x27; rather than the morally impressive?</li><li>How does the timing of Abraham&#x27;s faith before circumcision prove that outward religious rituals never save anyone?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 4', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -1683,6 +1729,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>In verses 1&ndash;2, Paul says we have obtained access by faith into this grace in which we stand. How does standing in permanent grace differ from trying to earn God&#x27;s favor day by day?</li><li>Why can a believer rejoice in tribulation without pretending the pain feels good or denying the reality of grief?</li><li>How does remembering that Christ died for you while you were His enemy change how you respond to hostile or difficult people this week?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 5', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -1879,6 +1926,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why is it a contradiction for someone who has truly died to sin in Christ to remain comfortable living in willful sin?</li><li>In verses 11&ndash;13, what is the difference between feeling dead to sin and considering (reckoning) yourself dead to sin by faith?</li><li>Look at verses 16&ndash;22: why does Paul say every human being is a slave to either sin leading to death or obedience leading to righteousness?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 6', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -2070,6 +2118,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why is it critical to distinguish between being freed from the Law as a system of condemnation (v. 6) and calling the Law itself sinful (v. 7)?</li><li>In verses 15&ndash;20, how does delighting in God&#x27;s Law in your inner being prove that a genuine spiritual change has taken place even while you still battle temptation?</li><li>When you feel frustrated by recurring sin or spiritual weakness, do you respond by making stricter self-reliance resolutions or by running to Jesus Christ (vv. 24&ndash;25)?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 7', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -2261,6 +2310,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why does Paul begin Romans 8 with &#x27;no condemnation&#x27; (v. 1) and end it with &#x27;no separation&#x27; (v. 39)&mdash;how do those two bookends hold the entire Christian life together?</li><li>In verses 12&ndash;14, what is the difference between passively waiting for temptation to disappear and actively putting the deeds of the body to death by the Spirit?</li><li>When you read verse 28 (&#x27;all things work together for good&#x27;), how do verses 29&ndash;30 define the specific &#x27;good&#x27; God is accomplishing in His children?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 8', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -2452,6 +2502,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>How does Paul&#x27;s sorrow in verses 1&ndash;3 rebuke anyone who uses God&#x27;s sovereignty as an excuse not to care about lost neighbors or family members?</li><li>In verses 6&ndash;13, why are Isaac and Jacob proof that God&#x27;s Word did not fail when many ethnic Israelites rejected Christ?</li><li>According to verses 30&ndash;33, what is the fundamental difference between how Gentiles attained righteousness and why Israel missed it?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 9', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -2643,6 +2694,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why is trying to &#x27;establish your own righteousness&#x27; (v. 3) actually a form of rebellion against God&#x27;s righteousness?</li><li>In verse 9, why are both &#x27;confess with your mouth that Jesus is Lord&#x27; and &#x27;believe in your heart&#x27; joined together rather than kept strictly private?</li><li>Looking at verses 14&ndash;15, who were the &#x27;beautiful feet&#x27; God used to bring the Word of Christ to you, and who needs to hear it from you?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 10', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -2834,6 +2886,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>In verses 1&ndash;6, how does God&#x27;s answer to Elijah encourage you when you feel like faithful believers are outnumbered in your workplace, family, or culture?</li><li>In verses 17&ndash;22, why does Paul warn Gentile believers not to become arrogant toward the natural branches&mdash;and how does remembering that &#x27;the root supports you&#x27; keep us humble?</li><li>Look at verses 33&ndash;36: does studying deep truths about God&#x27;s sovereign plan lead you toward arguing with people or toward worshiping God?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 11', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -3025,6 +3078,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>Why does Paul urge believers to present their &#x27;bodies&#x27; (v. 1) rather than just their private thoughts or Sunday attendance as a living sacrifice?</li><li>In verses 3&ndash;8, what specific gift or practical way of serving has God entrusted to you, and how can you exercise it with humility this week?</li><li>Which command in verses 14&ndash;21&mdash;blessing those who persecute you, weeping with those who weep, or refusing to repay evil for evil&mdash;challenges your instincts most right now?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 12', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -3216,6 +3270,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>How does remembering that God Himself institutes civil authority (v. 1) protect believers from both anarchic rebellion and political idolatry?</li><li>In verses 8&ndash;10, why does Paul say &#x27;love does no wrong to a neighbor&#x27; is the fulfillment of the Law, especially in a culture that redefines love as affirming sin?</li><li>What does &#x27;put on the Lord Jesus Christ, and make no provision for the flesh&#x27; (v. 14) look like in your daily decisions this week?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 13', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -3407,6 +3462,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>How do you tell the difference between a clear moral command of Scripture (where compromise is sin) and a &#x27;disputable matter&#x27; of personal conscience (v. 1)?</li><li>Why is pressuring another believer to copy your freedom before their conscience is convinced just as harmful as judging them for having fewer rules (vv. 20&ndash;23)?</li><li>In verse 17, Paul defines God&#x27;s kingdom not as food and drink, but as &#x27;righteousness and peace and joy in the Holy Spirit.&#x27; How does that perspective reorder our priorities?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 14', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -3598,6 +3654,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>In verses 1&ndash;3, how does looking at what Christ willingly endured for you reshape the way you handle friction with difficult people?</li><li>In verse 4, how have the Old Testament Scriptures given you endurance and hope during a recent trial?</li><li>Notice how Paul links gospel preaching with practical financial relief for poor believers in Jerusalem (vv. 25&ndash;27). Why do word and deed belong together?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 15', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -3789,6 +3846,7 @@
           </div>
           <h3>Thursday Reflection &amp; Sunday Prep Questions</h3>
           <ol class="clean-list"><li>As you read through the names in verses 1&ndash;16, what stands out to you about the diversity and sacrifice of the believers who made up the church in Rome?</li><li>In verses 17&ndash;18, why do false teachers often rely on &#x27;smooth talk and flattery&#x27; rather than open hostility to deceive unsuspecting believers?</li><li>Look back across all sixteen chapters of Romans: how does Paul&#x27;s closing doxology (vv. 25&ndash;27) tie together justification by faith, life in the Spirit, and daily obedience?</li></ol>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;"><span class="muted">Finished your 4-day prep?</span><button class="btn-share-sm" onclick="checkInPartner('Romans 16', this)">Text My Study Partner</button></div>
         </div>
       </div>
 
@@ -4734,6 +4792,34 @@
         </div>
       </div>
     </section>
+
+    <section id="view_about" class="view-section" data-hash="about">
+      <div class="view-topbar"><button class="btn-back" onclick="openView('home')">&larr; All Studies</button></div>
+      <div class="day-card">
+        <div class="eyebrow">ABOUT &amp; DOCTRINAL CONVICTIONS</div>
+        <h1>About Scripture Study Companion</h1>
+        <p><strong>Bible-First Method:</strong> Every study sends you directly into your own Bible first rather than replacing Scripture with commentary. Historical context, Greek/Hebrew word insights, and cross-references exist strictly to help you read the text accurately in context.</p>
+        <p><strong>Statement of Faith:</strong> We hold to historic, orthodox Christianity: the full inspiration and authority of the 66 books of Scripture; one eternal God in three Persons (Father, Son, and Holy Spirit); the full deity and humanity of Jesus Christ; His substitutionary death and bodily resurrection; justification by grace alone through faith alone in Christ alone; and daily obedience empowered by the Holy Spirit.</p>
+      </div>
+    </section>
+
+    <section id="view_privacy" class="view-section" data-hash="privacy">
+      <div class="view-topbar"><button class="btn-back" onclick="openView('home')">&larr; All Studies</button></div>
+      <div class="day-card">
+        <div class="eyebrow">DATA &amp; APP STORE PRIVACY POLICY</div>
+        <h1>Privacy Policy</h1>
+        <p><strong>Zero Accounts &amp; Zero Tracking:</strong> Scripture Study Companion requires no user login, collects zero names, emails, or phone numbers, and uses zero advertising trackers or analytics cookies.</p>
+        <p><strong>On-Device Storage Only:</strong> Your 4-day reading checkmarks, When/Then obedience plans, display theme settings, and Study Group codes stay strictly inside your own browser memory and are never sent to external servers.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <button class="footer-link" onclick="openView('about')">About &amp; Statement of Faith</button>
+      <span>&bull;</span>
+      <button class="footer-link" onclick="openView('privacy')">Privacy Policy</button>
+      <span>&bull;</span>
+      <span>Scripture Study Companion</span>
+    </footer>
   </main>
 
   <script>
