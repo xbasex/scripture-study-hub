@@ -4732,149 +4732,23 @@
   </main>
 
   <script>
-    function setFontScale(scale) {
-      document.documentElement.style.setProperty('--font-scale', scale);
-      localStorage.setItem('ssc_font', scale);
-    }
-    function setTheme(cls) {
-      document.body.className = cls;
-      localStorage.setItem('ssc_theme', cls);
-    }
-    function openView(viewId, skipHash) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      const target = document.getElementById('view_' + viewId);
-      if (target) {
-        target.classList.add('active');
-        window.scrollTo(0, 0);
-        if (!skipHash) {
-          const h = target.getAttribute('data-hash') || '';
-          history.replaceState(null, '', h ? '#' + h : window.location.pathname);
-        }
-      }
-    }
-    function switchTab(cid, num, btn) {
-      const sec = document.getElementById('view_ch_' + cid);
-      sec.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      sec.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab_' + cid + '_' + num).classList.add('active');
-    }
-    function toggleRecall(cid, btn) {
-      const el = document.getElementById('vtext_' + cid);
-      const full = el.getAttribute('data-full');
-      if (btn.dataset.masked === '1') {
-        el.textContent = full;
-        btn.textContent = 'Hide Words (Memory Recall)';
-        btn.dataset.masked = '0';
-      } else {
-        const masked = full.split(' ').map((w, i) => (i % 3 === 1 && w.length > 3) ? '_____' : w).join(' ');
-        el.textContent = masked;
-        btn.textContent = 'Show Full Verse';
-        btn.dataset.masked = '1';
-      }
-    }
-    function updateRhythm(cid) {
-      const boxes = document.querySelectorAll('input[data-day-ch="' + cid + '"]');
-      let done = 0;
-      const state = {};
-      boxes.forEach(b => {
-        state[b.dataset.dayNum] = b.checked;
-        if (b.checked) done++;
-      });
-      localStorage.setItem('ssc_rhythm_' + cid, JSON.stringify(state));
-      const lbl = document.getElementById('rhythm_lbl_' + cid);
-      const bar = document.getElementById('rhythm_bar_' + cid);
-      if (lbl) lbl.textContent = done + ' of 4 Days Completed';
-      if (bar) bar.style.width = (done * 25) + '%';
-      document.querySelectorAll('[data-prog-badge="' + cid + '"]').forEach(badge => {
-        badge.textContent = done === 4 ? 'Completed' : done + '/4 Days';
-      });
-    }
-    function toggleTodo(cb) {
-      localStorage.setItem('ssc_todo_' + cb.dataset.todoKey, cb.checked ? '1' : '0');
-    }
-    function addPersonalPlan(cid) {
-      const wIn = document.getElementById('wt_when_' + cid);
-      const tIn = document.getElementById('wt_then_' + cid);
-      const w = wIn.value.trim();
-      const t = tIn.value.trim();
-      if (!w || !t) return;
-      const key = 'ssc_wt_' + cid;
-      const list = JSON.parse(localStorage.getItem(key) || '[]');
-      list.push({ when: w, then: t });
-      localStorage.setItem(key, JSON.stringify(list));
-      wIn.value = '';
-      tIn.value = '';
-      renderPersonalPlans(cid);
-    }
-    function removePersonalPlan(cid, idx) {
-      const key = 'ssc_wt_' + cid;
-      const list = JSON.parse(localStorage.getItem(key) || '[]');
-      list.splice(idx, 1);
-      localStorage.setItem(key, JSON.stringify(list));
-      renderPersonalPlans(cid);
-    }
-    function renderPersonalPlans(cid) {
-      const box = document.getElementById('wt_list_' + cid);
-      if (!box) return;
-      const list = JSON.parse(localStorage.getItem('ssc_wt_' + cid) || '[]');
-      box.innerHTML = list.map((item, i) =>
-        '<div class="wt-item"><div><strong>When</strong> ' + item.when + ' &rarr; <strong>Then</strong> ' + item.then + '</div>' +
-        '<button class="btn-share-sm" onclick="removePersonalPlan('' + cid + '',' + i + ')">Remove</button></div>'
-      ).join('');
-    }
-    function copyText(txt, btn, origLabel) {
-      navigator.clipboard.writeText(txt).then(() => {
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = origLabel; }, 1800);
-      });
-    }
-    function copyChapterLink(cid, btn) {
-      const url = window.location.origin + window.location.pathname + '#' + cid;
-      copyText(url, btn, 'Share Chapter Link');
-    }
-    function shareText(cid, btn) {
-      const url = window.location.origin + window.location.pathname + '#' + cid;
-      copyText(btn.dataset.share + '
-Read more: ' + url, btn, 'Copy Insight & Link');
-    }
-    function shareRaw(btn) {
-      copyText(btn.dataset.share, btn, 'Copy Question');
-    }
-    function copyAgenda(btn) {
-      copyText(btn.dataset.agenda, btn, 'Copy Sunday Call Agenda');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('ssc_theme');
-      if (savedTheme) document.body.className = savedTheme;
-      const savedFont = localStorage.getItem('ssc_font');
-      if (savedFont) document.documentElement.style.setProperty('--font-scale', savedFont);
-
-      document.querySelectorAll('[id^="view_ch_"]').forEach(sec => {
-        const cid = sec.id.replace('view_ch_', '');
-        const state = JSON.parse(localStorage.getItem('ssc_rhythm_' + cid) || '{}');
-        sec.querySelectorAll('input[data-day-ch="' + cid + '"]').forEach(b => {
-          if (state[b.dataset.dayNum]) b.checked = true;
-        });
-        updateRhythm(cid);
-        renderPersonalPlans(cid);
-      });
-
-      document.querySelectorAll('input[data-todo-key]').forEach(cb => {
-        if (localStorage.getItem('ssc_todo_' + cb.dataset.todoKey) === '1') cb.checked = true;
-      });
-
-      const hash = window.location.hash.replace('#', '').replace('-', '_');
-      if (hash) {
-        if (document.getElementById('view_ch_' + hash)) openView('ch_' + hash, true);
-        else if (document.getElementById('view_' + hash)) openView(hash, true);
-      }
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-  </script>
+function setFontScale(s){document.documentElement.style.setProperty('--font-scale',s);localStorage.setItem('ssc_font',s);}
+function setTheme(c){document.body.className=c;localStorage.setItem('ssc_theme',c);}
+function openView(id,skip){document.querySelectorAll('.view-section').forEach(function(e){e.classList.remove('active');});var t=document.getElementById('view_'+id);if(t){t.classList.add('active');window.scrollTo(0,0);if(!skip){var h=t.getAttribute('data-hash')||'';history.replaceState(null,'',h?'#'+h:window.location.pathname);}}}
+function switchTab(c,n,b){var s=document.getElementById('view_ch_'+c);if(!s)return;s.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});s.querySelectorAll('.tab-panel').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=document.getElementById('tab_'+c+'_'+n);if(p)p.classList.add('active');}
+function toggleRecall(c,b){var e=document.getElementById('vtext_'+c),f=e.getAttribute('data-full');if(b.dataset.masked==='1'){e.textContent=f;b.textContent='Hide Words (Memory Recall)';b.dataset.masked='0';}else{e.textContent=f.split(' ').map(function(w,i){return(i%3===1&&w.length>3)?'_____':w;}).join(' ');b.textContent='Show Full Verse';b.dataset.masked='1';}}
+function updateRhythm(c){var bs=document.querySelectorAll('input[data-day-ch="'+c+'"]'),d=0,st={};bs.forEach(function(x){st[x.dataset.dayNum]=x.checked;if(x.checked)d++;});localStorage.setItem('ssc_rhythm_'+c,JSON.stringify(st));var l=document.getElementById('rhythm_lbl_'+c),r=document.getElementById('rhythm_bar_'+c);if(l)l.textContent=d+' of 4 Days Completed';if(r)r.style.width=(d*25)+'%';document.querySelectorAll('[data-prog-badge="'+c+'"]').forEach(function(g){g.textContent=d===4?'Completed':d+'/4 Days';});}
+function toggleTodo(x){localStorage.setItem('ssc_todo_'+x.dataset.todoKey,x.checked?'1':'0');}
+function addPersonalPlan(c){var w=document.getElementById('wt_when_'+c),t=document.getElementById('wt_then_'+c);if(!w.value.trim()||!t.value.trim())return;var k='ssc_wt_'+c,l=JSON.parse(localStorage.getItem(k)||'[]');l.push({when:w.value.trim(),then:t.value.trim()});localStorage.setItem(k,JSON.stringify(l));w.value='';t.value='';renderPersonalPlans(c);}
+function removePersonalPlan(c,i){var k='ssc_wt_'+c,l=JSON.parse(localStorage.getItem(k)||'[]');l.splice(i,1);localStorage.setItem(k,JSON.stringify(l));renderPersonalPlans(c);}
+function renderPersonalPlans(c){var b=document.getElementById('wt_list_'+c);if(!b)return;var l=JSON.parse(localStorage.getItem('ssc_wt_'+c)||'[]');b.innerHTML=l.map(function(x,i){return '<div class="wt-item"><div><strong>When</strong> '+x.when+' &rarr; <strong>Then</strong> '+x.then+'</div><button class="btn-share-sm" onclick="removePersonalPlan(''+c+'','+i+')">Remove</button></div>';}).join('');}
+function copyText(t,b,o){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent=o;},1800);});}
+function copyChapterLink(c,b){copyText(window.location.origin+window.location.pathname+'#'+c,b,'Share Chapter Link');}
+function shareText(c,i,b){copyText(b.dataset.share+String.fromCharCode(10)+'Read more: '+window.location.origin+window.location.pathname+'#'+c,b,'Copy Insight & Link');}
+function shareRaw(b){copyText(b.dataset.share,b,'Copy Question');}
+function copyAgenda(b){copyText(b.dataset.agenda,b,'Copy Sunday Call Agenda');}
+window.addEventListener('DOMContentLoaded',function(){var t=localStorage.getItem('ssc_theme');if(t)document.body.className=t;var f=localStorage.getItem('ssc_font');if(f)document.documentElement.style.setProperty('--font-scale',f);document.querySelectorAll('[id^="view_ch_"]').forEach(function(s){var c=s.id.replace('view_ch_',''),st=JSON.parse(localStorage.getItem('ssc_rhythm_'+c)||'{}');s.querySelectorAll('input[data-day-ch="'+c+'"]').forEach(function(x){if(st[x.dataset.dayNum])x.checked=true;});updateRhythm(c);renderPersonalPlans(c);});document.querySelectorAll('input[data-todo-key]').forEach(function(x){if(localStorage.getItem('ssc_todo_'+x.dataset.todoKey)==='1')x.checked=true;});var h=window.location.hash.replace('#','').replace('-','_');if(h){if(document.getElementById('view_ch_'+h))openView('ch_'+h,true);else if(document.getElementById('view_'+h))openView(h,true);}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
 </body>
 </html>
