@@ -1040,6 +1040,60 @@ function toggleAudioLesson(id, btn) {
   btn.textContent = 'Stop Audio';
   window.speechSynthesis.speak(u);
 }
+
+var paulActive = null, cachedVoices = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  var vs = window.speechSynthesis.getVoices().filter(function(v) { return /^en/i.test(v.lang); });
+  if (!vs.length) return;
+  cachedVoices = vs;
+  var saved = localStorage.getItem('ssc_voice') || '';
+  if (!saved) {
+    var best = vs.find(function(v) { return /Natural|Online|Enhanced|Premium|Google US English/i.test(v.name); }) || vs[0];
+    if (best) { saved = best.name; localStorage.setItem('ssc_voice', saved); }
+  }
+  document.querySelectorAll('.voice-sel').forEach(function(sel) {
+    sel.innerHTML = '';
+    vs.forEach(function(v) {
+      var opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = v.name.replace(/Microsoft |Google |Online \(Natural\) - /g, '');
+      if (v.name === saved) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  });
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  window.addEventListener('DOMContentLoaded', function() { setTimeout(loadVoices, 300); });
+}
+function saveVoiceChoice(val) {
+  localStorage.setItem('ssc_voice', val);
+  document.querySelectorAll('.voice-sel').forEach(function(s) { s.value = val; });
+}
+function playPaulLesson(id, btn) {
+  if (!('speechSynthesis' in window)) { alert('Audio playback is not supported in this browser.'); return; }
+  if (window.speechSynthesis.speaking && paulActive === id) {
+    window.speechSynthesis.cancel(); paulActive = null;
+    btn.textContent = 'Listen to Devotional'; return;
+  }
+  window.speechSynthesis.cancel();
+  var el = document.getElementById('paul_script_' + id);
+  if (!el) return;
+  btn.textContent = 'Starting Audio...';
+  var u = new SpeechSynthesisUtterance(el.textContent);
+  var chosen = localStorage.getItem('ssc_voice');
+  if (!cachedVoices.length) loadVoices();
+  var vObj = cachedVoices.find(function(v) { return v.name === chosen; });
+  if (vObj) u.voice = vObj;
+  var spd = document.getElementById('paul_spd_' + id);
+  u.rate = spd ? parseFloat(spd.value) : 0.96;
+  u.onstart = function() { btn.textContent = 'Stop Audio'; };
+  u.onend = function() { btn.textContent = 'Listen to Devotional'; paulActive = null; };
+  u.onerror = function() { btn.textContent = 'Listen to Devotional'; paulActive = null; };
+  paulActive = id;
+  window.speechSynthesis.speak(u);
+}
 function filterTestament(t,btn){document.querySelectorAll('.t-pill').forEach(function(b){b.classList.remove('active');});if(btn)btn.classList.add('active');document.querySelectorAll('.book-pill').forEach(function(p){p.style.display=(t==='ALL'||p.getAttribute('data-testament')===t)?'inline-block':'none';});}
 function filterHub(q){var t=(q||'').toLowerCase().trim(),box=document.getElementById('searchResults');if(!box)return;if(!t){box.style.display='none';box.innerHTML='';return;}var hits=[];document.querySelectorAll('[data-search]').forEach(function(el){if(el.getAttribute('data-search').toLowerCase().indexOf(t)!==-1){var c=el.cloneNode(true);c.style.display='flex';c.style.marginBottom='10px';hits.push(c);}});box.style.display='block';box.innerHTML='<div style="font-weight:700;margin-bottom:10px;color:var(--accent);">Search Results ('+hits.length+')</div>';if(!hits.length){box.innerHTML+='<p class="muted" style="margin:0;">No matching chapters or topics found.</p>';}else{hits.forEach(function(h){box.appendChild(h);});}}</script>
 <div id="installPop" class="install-pop"><div class="install-top"><div style="display:flex;align-items:center;gap:10px;"><span class="brand-icon">&#10013;</span><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
