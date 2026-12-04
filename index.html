@@ -193,6 +193,19 @@
     .install-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .install-close { background: var(--surface-alt); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
     .install-steps { margin-top: 10px; padding: 10px 12px; background: var(--accent-soft); border-radius: 10px; font-size: 0.9em; }
+  
+    .topbar { padding: 10px 16px; }
+    .topbar-inner { flex-wrap: nowrap !important; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; width: auto !important; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-width: 32px; flex-shrink: 0; border-radius: 8px; background: var(--accent); color: #fff; font-family: Lora, serif; font-weight: 700; font-size: 1.05em; }
+    .brand-title { display: block; font-size: 1.02em; line-height: 1.15; white-space: nowrap; }
+    .brand-sub { display: block; font-size: 0.6em; font-weight: 700; letter-spacing: 0.09em; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; width: auto !important; }
+    .btn-comm-nav, .btn-drawer { padding: 7px 11px !important; font-size: 0.82em !important; white-space: nowrap; flex: none !important; }
+    @media (max-width: 560px) {
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.96em; }
+    }
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -203,7 +216,7 @@
     <div class="topbar-inner">
       <button class="brand" onclick="openView('home')" style="display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font-family:Lora,serif;font-weight:700;font-size:1.1em;">&#10013;</span><span><span style="display:block;line-height:1.15;">Scripture Study Companion</span><span style="display:block;font-size:0.62em;font-weight:700;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-top:2px;">Bible-First Daily Fellowship</span></span></button>
       <div class="nav-actions">
-        <button class="btn-comm-nav" onclick="openView('community')">Fellowship &amp; Prayer</button>
+        <button class="btn-comm-nav" onclick="openView('community')">Fellowship</button>
         <button class="btn-drawer" onclick="document.getElementById('dispDrawer').classList.toggle('open')">Settings</button>
       </div>
     </div>
