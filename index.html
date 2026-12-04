@@ -255,6 +255,12 @@
     .view-section { display: none; }
     .view-section.active { display: block; }
 
+  
+    /* router-safe-css */
+    .open-greeting { padding: 10px 2px 26px !important; }
+    .view-section { display: none; }
+    .view-section.active { display: block !important; }
+
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -848,46 +854,46 @@ function showInstallPop() {
 }
 window.addEventListener("DOMContentLoaded", function() { setTimeout(showInstallPop, 1800); });
 
-function resolveView(raw) {
-  var clean = String(raw || "home").replace(/^#/, "").replace(/^view_/, "").trim();
-  if (!clean) clean = "home";
-  var direct = document.getElementById("view_" + clean);
-  if (direct) return direct;
-  var low = clean.toLowerCase();
-  var all = document.querySelectorAll(".view-section");
-  for (var i = 0; i < all.length; i++) {
-    if (all[i].id.toLowerCase() === "view_" + low) return all[i];
-    if ((all[i].getAttribute("data-hash") || "").toLowerCase() === low) return all[i];
-  }
-  return document.getElementById("view_home");
-}
 
-function openView(raw) {
-  var target = resolveView(raw);
-  if (!target) return;
-  document.querySelectorAll(".view-section").forEach(function(s) {
-    s.classList.remove("active");
-    s.style.display = "none";
-  });
-  target.classList.add("active");
-  target.style.display = "block";
-  var tid = target.id.replace(/^view_/, "");
-  var tabKey = "studies";
-  if (tid === "home") tabKey = "home";
-  else if (tid === "community") tabKey = "community";
-  else if (tid === "journal") tabKey = "journal";
-  document.querySelectorAll(".btab, .tnav").forEach(function(b) {
-    b.classList.toggle("active", b.getAttribute("data-tab") === tabKey);
-  });
-  if (history && history.replaceState) {
-    history.replaceState(null, "", tid === "home" ? window.location.pathname : "#" + tid);
+/* router-safe-js */
+window.openView = function(raw) {
+  try {
+    var clean = String(raw || "home").replace(/^#/, "").replace(/^view_/, "").trim() || "home";
+    var target = document.getElementById("view_" + clean);
+    if (!target) {
+      var low = clean.toLowerCase();
+      var secs = document.querySelectorAll(".view-section");
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].id.toLowerCase() === "view_" + low || (secs[i].getAttribute("data-hash") || "").toLowerCase() === low) {
+          target = secs[i];
+          break;
+        }
+      }
+    }
+    if (!target) target = document.getElementById("view_home");
+    if (!target) return;
+    document.querySelectorAll(".view-section").forEach(function(s) {
+      s.classList.remove("active");
+      s.style.display = "none";
+    });
+    target.classList.add("active");
+    target.style.display = "block";
+    var tid = target.id.replace(/^view_/, "");
+    var tabKey = (tid === "home" || tid === "community" || tid === "journal") ? tid : "studies";
+    document.querySelectorAll(".btab, .tnav").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === tabKey);
+    });
+    if (history && history.replaceState) {
+      history.replaceState(null, "", tid === "home" ? window.location.pathname : "#" + tid);
+    }
+    window.scrollTo(0, 0);
+  } catch (err) {
+    console.error("Navigation error:", err);
   }
-  window.scrollTo(0, 0);
-}
-
+};
 window.addEventListener("DOMContentLoaded", function() {
   var h = window.location.hash ? window.location.hash.slice(1) : "home";
-  openView(h);
+  window.openView(h);
 });
 
 </script>
