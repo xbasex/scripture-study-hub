@@ -469,6 +469,25 @@ Questions:
       <span>&copy; 2026 Scripture Study Companion &bull; Mustard Seed Ministries</span>
     </footer>
   </main>
+
+  <nav class="bottom-tabbar" aria-label="Primary Navigation">
+    <button class="btab active" data-tab="home" onclick="openView('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="btab" data-tab="studies" onclick="openView('studies')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Studies</span>
+    </button>
+    <button class="btab" data-tab="community" onclick="openView('community')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Fellowship</span>
+    </button>
+    <button class="btab" data-tab="journal" onclick="openView('journal');renderJournalHub();">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Journal</span>
+    </button>
+  </nav>
 <script>
 function getTimeSlot() {
   var hr = new Date().getHours();
