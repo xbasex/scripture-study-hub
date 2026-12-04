@@ -249,6 +249,12 @@
       #pwaBanner, .pwa-banner { bottom: 16px !important; }
     }
 
+  
+    .open-greeting { padding: 8px 2px 24px !important; }
+    .greeting-verse { margin-bottom: 6px !important; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -671,23 +677,10 @@ function renderCommunity() {
 function setFontScale(s) { document.documentElement.style.setProperty("--font-scale", s); localStorage.setItem("ssc_font", s); }
 function setTheme(c) { document.body.className = c; localStorage.setItem("ssc_theme", c); }
 
-function findViewEl(raw) {
-  if (!raw) return null;
-  var clean = String(raw).replace(/^#/, "").replace(/^view_/, "");
-  var el = findViewEl(clean);
-  if (el) return el;
-  var low = clean.toLowerCase();
-  var all = document.querySelectorAll(".view-section");
-  for (var i = 0; i < all.length; i++) {
-    if (all[i].id.toLowerCase() === "view_" + low) return all[i];
-    if ((all[i].getAttribute("data-hash") || "").toLowerCase() === low) return all[i];
-  }
-  return null;
-}
 
 function openView(id, skip) {
   document.querySelectorAll(".view-section").forEach(function(e) { e.classList.remove("active"); });
-  var t = findViewEl(id);
+  var t = document.getElementById("view_" + id);
   if (t) {
     t.classList.add("active"); window.scrollTo(0, 0);
     if (!skip) { var h = t.getAttribute("data-hash") || ""; history.replaceState(null, "", h ? "#" + h : window.location.pathname); }
@@ -835,7 +828,7 @@ window.addEventListener("DOMContentLoaded", function() {
   document.querySelectorAll("input[data-todo-key]").forEach(function(x) { if (localStorage.getItem("ssc_todo_" + x.dataset.todoKey) === "1") x.checked = true; });
   initJournals();
   var h = window.location.hash.replace("#", "").replace("-", "_");
-  if (h) { if (document.getElementById("view_ch_" + h)) openView("ch_" + h, true); else if (findViewEl(h)) openView(h, true); }
+  if (h) { if (document.getElementById("view_ch_" + h)) openView("ch_" + h, true); else if (document.getElementById("view_" + h)) openView(h, true); }
 });
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function() {}); }
 var deferredInstall = null;
@@ -854,6 +847,49 @@ function showInstallPop() {
   pop.style.display = "block";
 }
 window.addEventListener("DOMContentLoaded", function() { setTimeout(showInstallPop, 1800); });
+
+function resolveView(raw) {
+  var clean = String(raw || "home").replace(/^#/, "").replace(/^view_/, "").trim();
+  if (!clean) clean = "home";
+  var direct = document.getElementById("view_" + clean);
+  if (direct) return direct;
+  var low = clean.toLowerCase();
+  var all = document.querySelectorAll(".view-section");
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].id.toLowerCase() === "view_" + low) return all[i];
+    if ((all[i].getAttribute("data-hash") || "").toLowerCase() === low) return all[i];
+  }
+  return document.getElementById("view_home");
+}
+
+function openView(raw) {
+  var target = resolveView(raw);
+  if (!target) return;
+  document.querySelectorAll(".view-section").forEach(function(s) {
+    s.classList.remove("active");
+    s.style.display = "none";
+  });
+  target.classList.add("active");
+  target.style.display = "block";
+  var tid = target.id.replace(/^view_/, "");
+  var tabKey = "studies";
+  if (tid === "home") tabKey = "home";
+  else if (tid === "community") tabKey = "community";
+  else if (tid === "journal") tabKey = "journal";
+  document.querySelectorAll(".btab, .tnav").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tabKey);
+  });
+  if (history && history.replaceState) {
+    history.replaceState(null, "", tid === "home" ? window.location.pathname : "#" + tid);
+  }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+  var h = window.location.hash ? window.location.hash.slice(1) : "home";
+  openView(h);
+});
+
 </script>
 <div id="installPop" class="install-pop"><div class="install-top"><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
 </body>
