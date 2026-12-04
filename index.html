@@ -212,12 +212,15 @@
   <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <button class="brand" onclick="openView('home')" style="display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;font-family:Lora,serif;font-weight:700;font-size:1.1em;">&#10013;</span><span><span style="display:block;line-height:1.15;">Scripture Study Companion</span><span style="display:block;font-size:0.62em;font-weight:700;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;margin-top:2px;">Bible-First Daily Fellowship</span></span></button>
-      <div class="nav-actions">
-        <button class="btn-comm-nav" onclick="openView('community')">Fellowship</button>
-        <button class="btn-drawer" onclick="document.getElementById('dispDrawer').classList.toggle('open')">Settings</button>
+  <header class="topbar" style="padding:10px 14px;">
+    <div class="topbar-inner" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap;">
+      <button class="brand" onclick="openView('home')" style="display:flex;align-items:center;gap:8px;min-width:0;padding:0;border:none;background:none;text-align:left;cursor:pointer;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:30px;flex-shrink:0;border-radius:8px;background:var(--accent);color:#fff;font-family:Lora,serif;font-weight:700;font-size:1em;">&#10013;</span>
+        <span style="font-family:Lora,serif;font-weight:700;font-size:0.98em;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Scripture Study</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button class="btn-comm-nav" onclick="openView('community')" style="padding:6px 10px;font-size:0.8em;white-space:nowrap;">Fellowship</button>
+        <button class="btn-drawer" onclick="document.getElementById('dispDrawer').classList.toggle('open')" style="padding:6px 10px;font-size:0.8em;white-space:nowrap;">Settings</button>
       </div>
     </div>
     <div id="dispDrawer" class="drawer">
