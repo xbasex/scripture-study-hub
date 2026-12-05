@@ -1,4 +1,4 @@
-const CACHE = 'ssc-v-20261205174347';
+const CACHE = 'ssc-v-20261205175607';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
