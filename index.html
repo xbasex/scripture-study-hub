@@ -1394,7 +1394,7 @@ if (typeof openView === "function") {
     var ey = sec.querySelector(".chapter-hero .eyebrow");
     var vEl = document.getElementById("vtext_" + cid);
     var chNumMatch = ey ? ey.textContent.match(/CHAPTER\s+(\d+)/i) : null;
-    var bookMatch = ey ? ey.textContent.split("?")[0].trim() : "Romans";
+    var bookMatch = ey ? ey.textContent.split(/[\u2022?]/)[0].trim() : "Romans";
     var bookProper = bookMatch.charAt(0).toUpperCase() + bookMatch.slice(1).toLowerCase();
     var chTitle = (chNumMatch ? (bookProper + " " + chNumMatch[1] + ": ") : "") + (h1 ? h1.textContent.trim() : cid);
     var anchorTxt = vEl ? (vEl.getAttribute("data-full") || vEl.textContent.trim()) : "";
@@ -1415,7 +1415,7 @@ if (typeof openView === "function") {
     var sub = document.getElementById("spotSub");
     var btn = document.getElementById("spotBtn");
     var mem = document.getElementById("spotAnchorMem");
-    if (ttl && spotData.title) {
+    if (ttl && spotData.title) { spotData.title = spotData.title.replace(/\s*[\u2022?]\s*chapter\s+\d+\s+/i, " ");
       ttl.textContent = spotData.title + (spotData.pnum > 1 ? (" ? Day " + spotData.pnum) : "");
     }
     if (sub) {
