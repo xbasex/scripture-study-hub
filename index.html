@@ -1223,6 +1223,22 @@ if (typeof openView === "function") {
 <script id='ssc-reliable-nav'>
 
 (function() {
+  function activateDayInChapter(cid, pnum) {
+    var sec = document.getElementById("view_ch_" + cid);
+    if (!sec) return;
+    var dayNum = Number(pnum) || 1;
+    sec.querySelectorAll(".step-pill").forEach(function(p) {
+      p.classList.toggle("active", Number(p.getAttribute("data-pnum")) === dayNum);
+    });
+    sec.querySelectorAll(".part-pane").forEach(function(pane) {
+      pane.classList.toggle("active", Number(pane.getAttribute("data-pnum")) === dayNum);
+    });
+    sec.querySelectorAll("details.day-card").forEach(function(d, idx) {
+      if ((idx + 1) === dayNum) d.setAttribute("open", "");
+      else d.removeAttribute("open");
+    });
+  }
+
   function saveLastSpot(cid, pnum) {
     var sec = document.getElementById("view_ch_" + cid);
     if (!sec) return;
@@ -1234,12 +1250,7 @@ if (typeof openView === "function") {
     var bookProper = bookMatch.charAt(0).toUpperCase() + bookMatch.slice(1).toLowerCase();
     var chTitle = (chNumMatch ? (bookProper + " " + chNumMatch[1] + ": ") : "") + (h1 ? h1.textContent.trim() : cid);
     var anchorTxt = vEl ? (vEl.getAttribute("data-full") || vEl.textContent.trim()) : "";
-    var spotData = {
-      cid: cid,
-      pnum: pnum || 1,
-      title: chTitle,
-      anchor: anchorTxt
-    };
+    var spotData = { cid: cid, pnum: Number(pnum) || 1, title: chTitle, anchor: anchorTxt };
     try { localStorage.setItem("ssc_last_spot", JSON.stringify(spotData)); } catch(e) {}
     applyLastSpotToHome(spotData);
   }
@@ -1252,12 +1263,10 @@ if (typeof openView === "function") {
       } catch(e) {}
     }
     if (!spotData || !spotData.cid) return;
-
     var ttl = document.getElementById("spotTitle");
     var sub = document.getElementById("spotSub");
     var btn = document.getElementById("spotBtn");
     var mem = document.getElementById("spotAnchorMem");
-
     if (ttl && spotData.title) {
       ttl.textContent = spotData.title + (spotData.pnum > 1 ? (" ? Day " + spotData.pnum) : "");
     }
@@ -1285,7 +1294,7 @@ if (typeof openView === "function") {
     var clean = String(id).replace(/^view_/, "");
     var target = document.getElementById("view_" + clean) || document.getElementById(id);
     if (!target) return;
-    document.querySelectorAll(".view-section").forEach(function(sec) {
+    document.querySelectorAll(".view-section, [id^='view_']").forEach(function(sec) {
       sec.classList.remove("active");
       sec.style.display = "none";
     });
@@ -1293,7 +1302,7 @@ if (typeof openView === "function") {
     target.style.display = "block";
     document.querySelectorAll(".tnav, .bnav, [data-tab]").forEach(function(btn) {
       var tab = btn.getAttribute("data-tab") || "";
-      var isMatch = (tab === clean) || (clean.indexOf("ch_") === 0 && tab === "studies");
+      var isMatch = (tab === clean) || ((clean.indexOf("ch_") === 0 || clean.indexOf("book_") === 0) && tab === "studies");
       btn.classList.toggle("active", isMatch);
     });
     if (clean.indexOf("ch_") === 0) {
@@ -1301,6 +1310,7 @@ if (typeof openView === "function") {
       var existing = null;
       try { existing = JSON.parse(localStorage.getItem("ssc_last_spot") || "null"); } catch(e) {}
       var keepDay = (existing && existing.cid === cid && existing.pnum) ? existing.pnum : 1;
+      activateDayInChapter(cid, keepDay);
       saveLastSpot(cid, keepDay);
     } else if (clean === "home") {
       applyLastSpotToHome(null);
@@ -1312,76 +1322,29 @@ if (typeof openView === "function") {
     }
   };
 
-  var origSelectPart = window.selectPart;
-  window.selectPart = function(cid, pnum) {
-    if (typeof origSelectPart === "function") origSelectPart(cid, pnum);
-    saveLastSpot(cid, Number(pnum) || 1);
+  window.openPart = function(cid, pnum) {
+    window.openView("ch_" + cid);
+    activateDayInChapter(cid, pnum);
+    saveLastSpot(cid, pnum);
   };
 
-  window.toggleRecall = function(id, btn) {
-    var el = document.getElementById(id) || document.getElementById("vtext_" + id);
-    if (!el) return;
-    var full = el.getAttribute("data-full") || el.textContent.trim();
-    el.setAttribute("data-full", full);
-    var stage = (parseInt(el.getAttribute("data-stage") || "0", 10) + 1) % 4;
-    el.setAttribute("data-stage", String(stage));
-
-    var body = full;
-    var refSuffix = "";
-    var refMatch = full.match(/(\s*[\u2014\u2013-]\s*(?:[1-3]\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*\s+\d+[:\d\u2013-]*\s*)$/);
-    if (refMatch) {
-      refSuffix = refMatch[1];
-      body = full.slice(0, full.length - refSuffix.length);
-    }
-
-    if (stage === 0) {
-      el.textContent = full;
-      if (btn) btn.textContent = "Hide Key Words";
-    } else if (stage === 1) {
-      var idx = 0;
-      el.textContent = body.split(/(\s+)/).map(function(tok) {
-        if (!tok.trim()) return tok;
-        idx++;
-        var clean = tok.replace(/[^a-zA-Z0-9']/g, "");
-        return (clean.length >= 4 && idx % 2 === 0) ? tok.replace(/[a-zA-Z0-9']+/g, "_____") : tok;
-      }).join("") + refSuffix;
-      if (btn) btn.textContent = "First Letters Only";
-    } else if (stage === 2) {
-      el.textContent = body.split(/(\s+)/).map(function(tok) {
-        if (!tok.trim()) return tok;
-        return tok.replace(/^([^a-zA-Z0-9]*)([a-zA-Z0-9])([a-zA-Z0-9']*)/, function(_, pre, first, rest) {
-          return pre + first + rest.replace(/./g, "_");
-        });
-      }).join("") + refSuffix;
-      if (btn) btn.textContent = "Recite From Heart";
-    } else {
-      el.textContent = "[ Say the verse aloud from memory, then tap below to check ]" + refSuffix;
-      if (btn) btn.textContent = "Show Full Verse";
-    }
+  window.selectPart = function(cid, pnum) {
+    activateDayInChapter(cid, pnum);
+    saveLastSpot(cid, pnum);
   };
 
   document.addEventListener("click", function(e) {
-    var link = e.target.closest("[data-view], [onclick*='openView'], [onclick*='openPart']");
+    var link = e.target.closest("[data-view], [onclick*='openView'], [onclick*='openPart'], [onclick*='selectPart']");
     if (!link) return;
     var dv = link.getAttribute("data-view");
-    if (dv) {
-      e.preventDefault();
-      window.openView(dv);
-      return;
-    }
+    if (dv) { e.preventDefault(); window.openView(dv); return; }
     var oc = link.getAttribute("onclick") || "";
+    var mSel = oc.match(/selectPart\(\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*\)/);
+    if (mSel) { e.preventDefault(); window.selectPart(mSel[1], parseInt(mSel[2], 10)); return; }
     var mPart = oc.match(/openPart\(\s*['"]([^'"]+)['"]\s*,\s*(\d+)\s*\)/);
-    if (mPart) {
-      e.preventDefault();
-      if (typeof window.openPart === "function") window.openPart(mPart[1], parseInt(mPart[2], 10));
-      saveLastSpot(mPart[1], parseInt(mPart[2], 10));
-      return;
-    }
+    if (mPart) { e.preventDefault(); window.openPart(mPart[1], parseInt(mPart[2], 10)); return; }
     var mView = oc.match(/openView\(\s*['"]([^'"]+)['"]/);
-    if (mView) {
-      e.preventDefault();
-      window.openView(mView[1]);
-    }
+    if (mView) { e.preventDefault(); window.openView(mView[1]); }
   });
 
   applyLastSpotToHome(null);
