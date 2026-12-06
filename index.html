@@ -278,6 +278,16 @@
     .disc-details[open] summary::after { content: "−"; }
     .disc-details[open] summary { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 
+  
+    /* full-width-discuss-boxes */
+    .q-card, .disc-answer { width: 100% !important; display: block !important; }
+    .disc-answer textarea, textarea[data-dkey], textarea[data-sync-jkey] {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
