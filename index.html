@@ -1217,7 +1217,7 @@ window.syncDailyToDiscuss = function(cid) {
     try { val = localStorage.getItem("ssc_j_" + jkey) || ta.value || ""; } catch(e) { val = ta.value || ""; }
     var pnum = idx + 1;
     var lblEl = ta.parentElement ? ta.parentElement.querySelector("label") : null;
-    var promptTxt = lblEl ? lblEl.textContent.replace(/^Evening Reflection:\s*/i, "") : ("Day " + pnum + " Reflection");
+    var promptTxt = lblEl ? lblEl.textContent.replace(/^(?:Evening|Personal) Reflection:\s*/i, "") : ("Day " + pnum + " Reflection");
     html += '<div class="disc-carry-item" style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">' +
       '<div style="font-size:0.78em;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:3px;">Day ' + pnum + ' Note</div>' +
       '<div style="font-size:0.88em;color:var(--muted);margin-bottom:6px;">' + promptTxt + '</div>' +
