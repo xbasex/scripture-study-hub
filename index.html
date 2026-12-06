@@ -1269,5 +1269,88 @@ window.addEventListener("DOMContentLoaded", function() {
   .devo-amber-label { font-weight: 700 !important; color: #D49A2A !important; }
   mark.greek-hl { background: rgba(217,155,38,0.28); color: inherit; padding: 1px 5px; border-radius: 5px; font-weight: 700; font-style: normal; }
 </style>
+<style id='ssc-emergency-restore'>
+
+  #homeSpotlight {
+    background: #1B614A !important;
+    background-image: linear-gradient(135deg, #1E6B52 0%, #144D3B 100%) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: 16px !important;
+    padding: 22px 24px !important;
+    color: #FFFFFF !important;
+  }
+  #homeSpotlight .eyebrow { color: #B4EAD7 !important; opacity: 1 !important; }
+  #homeSpotlight h2, #spotTitle { display: block !important; color: #FFFFFF !important; }
+  #homeSpotlight p, #spotSub { color: rgba(255,255,255,0.94) !important; }
+  #homeSpotlight #spotBtn { background: #FFFFFF !important; color: #144D3B !important; font-weight: 800 !important; border: 0 !important; }
+
+</style>
+<script id='ssc-emergency-restore-js'>
+
+(function() {
+  // Ensure openView always works even if an earlier script line threw an error
+  window.openView = function(vid) {
+    if (!vid) return;
+    var clean = String(vid).replace(/^view_/, '');
+    var target = document.getElementById('view_' + clean) || document.getElementById(vid);
+    if (!target) return;
+    document.querySelectorAll('.view-section, [id^="view_"]').forEach(function(sec) {
+      sec.style.display = 'none';
+      sec.classList.remove('active');
+    });
+    target.style.display = 'block';
+    target.classList.add('active');
+    document.querySelectorAll('.nav-btn, [data-nav]').forEach(function(b) {
+      var oc = b.getAttribute('onclick') || '';
+      b.classList.toggle('active', oc.indexOf("'" + clean + "'") !== -1 || oc.indexOf('"' + clean + '"') !== -1);
+    });
+    window.scrollTo(0, 0);
+  };
+
+  window.toggleDisplayMenu = function(ev) {
+    if (ev) ev.stopPropagation();
+    var pop = document.getElementById('displayMenu') || document.querySelector('.display-pop, .menu-popover');
+    if (!pop) return;
+    var hidden = pop.hasAttribute('hidden') || pop.style.display === 'none' || getComputedStyle(pop).display === 'none';
+    if (hidden) {
+      pop.removeAttribute('hidden');
+      pop.style.display = 'block';
+    } else {
+      pop.setAttribute('hidden', '');
+      pop.style.display = 'none';
+    }
+  };
+
+  window.applyThemePop = function(th) {
+    var k = (th || 'dark').toLowerCase();
+    var n = k.indexOf('crisp') !== -1 ? 'crisp' : ((k.indexOf('dark') !== -1 || k.indexOf('evening') !== -1) ? 'dark' : 'parchment');
+    document.documentElement.setAttribute('data-theme', n);
+    document.body.setAttribute('data-theme', n);
+    try { localStorage.setItem('ssc_theme', n); } catch(e) {}
+  };
+  window.setTheme = window.applyThemePop;
+
+  // Populate spotlight card immediately
+  var ttl = document.getElementById('spotTitle');
+  var sub = document.getElementById('spotSub');
+  var btn = document.getElementById('spotBtn');
+  var firstCh = document.querySelector('[id^="view_ch_"]');
+  if (firstCh) {
+    var chId = firstCh.id.replace(/^view_/, '');
+    var h1 = firstCh.querySelector('h1');
+    var ey = firstCh.querySelector('.eyebrow');
+    if (ttl && !ttl.textContent.trim()) {
+      ttl.textContent = (ey ? ey.textContent.replace(/?/g, '').trim() + ': ' : '') + (h1 ? h1.textContent.trim() : 'Romans 1');
+    }
+    if (sub && !sub.textContent.trim()) {
+      sub.textContent = 'Continue your daily reading, Scripture insight, and heart check.';
+    }
+    if (btn) {
+      btn.onclick = function() { window.openView(chId); };
+    }
+  }
+})();
+
+</script>
 </body>
 </html>
