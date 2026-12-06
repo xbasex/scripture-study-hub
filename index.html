@@ -261,6 +261,16 @@
     .view-section { display: none; }
     .view-section.active { display: block !important; }
 
+  
+    /* prototype-sync-css */
+    .step-bar { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 8px !important; width: 100% !important; margin: 6px 0 20px !important; }
+    .step-pill { appearance: none !important; -webkit-appearance: none !important; width: 100% !important; border: 1px solid var(--border) !important; background: var(--surface) !important; color: var(--text) !important; border-radius: 10px !important; padding: 10px 2px !important; font-family: inherit !important; font-size: 0.88em !important; font-weight: 800 !important; cursor: pointer !important; text-align: center !important; }
+    .step-pill.active { background: var(--accent) !important; color: #FFFFFF !important; border-color: var(--accent) !important; }
+    .step-pill.done { background: var(--accent-soft) !important; color: var(--accent) !important; border-color: var(--accent) !important; }
+    .step-pill.done.active { background: var(--accent) !important; color: #FFFFFF !important; }
+    .part-pane { display: none !important; }
+    .part-pane.active { display: block !important; }
+
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -959,6 +969,22 @@ window.addEventListener("DOMContentLoaded", function() {
     window.syncDailyToDiscuss(el.id.replace("disc_carry_", ""));
   });
 });
+
+
+/* prototype-sync-js */
+window.selectPart = function(cid, pnum) {
+  var sec = document.getElementById("view_ch_" + cid);
+  if (!sec) return;
+  sec.querySelectorAll(".step-pill").forEach(function(p) {
+    p.classList.toggle("active", Number(p.getAttribute("data-pnum")) === Number(pnum));
+  });
+  sec.querySelectorAll(".part-pane").forEach(function(pane) {
+    pane.classList.toggle("active", Number(pane.getAttribute("data-pnum")) === Number(pnum));
+  });
+  if (typeof switchCheckin === "function" && typeof getTimeSlot === "function") {
+    switchCheckin(cid, pnum, getTimeSlot());
+  }
+};
 
 </script>
 <div id="installPop" class="install-pop"><div class="install-top"><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
