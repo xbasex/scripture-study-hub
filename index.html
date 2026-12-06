@@ -1147,6 +1147,41 @@ window.switchCheckin = function(cid, pnum, slot) {
   });
 };
 
+
+// Ensure navigation functions are always bound to window
+if (typeof openView === "function") {
+  window.openView = openView;
+}
+(function() {
+  var prevOpen = window.openView;
+  window.openView = function(id, skip) {
+    if (!id) return;
+    var clean = String(id).replace(/^view_/, "");
+    var el = document.getElementById("view_" + clean) || document.getElementById(id);
+    if (typeof prevOpen === "function") {
+      try { prevOpen(clean, skip); } catch(e) { console.error("openView err:", e); }
+    }
+    if (el) {
+      document.querySelectorAll(".view-section, .view, [id^='view_']").forEach(function(s) {
+        s.classList.remove("active");
+        s.style.display = "none";
+      });
+      el.classList.add("active");
+      el.style.display = "block";
+      document.querySelectorAll(".nav-btn, .tab-link, header button").forEach(function(b) {
+        var oc = b.getAttribute("onclick") || "";
+        if (oc.indexOf("openView") !== -1) {
+          b.classList.toggle("active", oc.indexOf("'" + clean + "'") !== -1 || oc.indexOf('"' + clean + '"') !== -1);
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+  };
+  if (typeof toggleDisplayMenu === "function") window.toggleDisplayMenu = toggleDisplayMenu;
+  if (typeof setTheme === "function") window.setTheme = setTheme;
+  if (typeof setFontSize === "function") window.setFontSize = setFontSize;
+})();
+
 </script>
 <div id="installPop" class="install-pop"><div class="install-top"><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
 <style>
