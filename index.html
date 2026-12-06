@@ -365,6 +365,39 @@
     }
     [data-theme="dark"] .devo-gold-lbl { color: #E8B84B !important; }
 
+  
+    /* max-readability-scale */
+    html { font-size: var(--base-size, 18px) !important; }
+    body { font-size: 1rem !important; line-height: 1.75 !important; }
+    .container, main { max-width: 1140px !important; }
+    .day-card, .card-panel, .q-card, .flip-box, .truth-banner, .devo-gold-box, .ci-panel, .tab-panel {
+      font-size: 1rem !important;
+      line-height: 1.76 !important;
+    }
+    .day-card p, .card-panel p, .q-card p, .flip-box p, .devo-gold-box p, .ci-panel p, .tab-panel p {
+      font-size: 1rem !important;
+      line-height: 1.76 !important;
+    }
+    .bsb-drawer summary { font-size: 1rem !important; }
+    .bsb-text {
+      font-family: Lora, Georgia, serif !important;
+      font-size: 1.12rem !important;
+      line-height: 1.88 !important;
+      letter-spacing: 0.005em !important;
+    }
+    .verse-text {
+      font-size: 1.12rem !important;
+      line-height: 1.75 !important;
+    }
+    textarea, input[type="text"], input[type="search"] {
+      font-size: 1rem !important;
+      line-height: 1.6 !important;
+    }
+    @media (max-width: 600px) {
+      .day-card, .card-panel, .q-card { padding: 16px 14px !important; }
+      .bsb-drawer, .devo-gold-box, .flip-box { padding: 13px 13px !important; }
+    }
+
   </style>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -1087,6 +1120,13 @@ window.switchCheckin = function(cid, pnum, slot) {
     p.classList.toggle("active", p.getAttribute("data-slot") === slot);
   });
 };
+
+
+window.addEventListener("DOMContentLoaded", function() {
+  var savedSz = "standard";
+  try { savedSz = localStorage.getItem("ssc_font") || "standard"; } catch(e) {}
+  window.applyFontPop(savedSz, null);
+});
 
 </script>
 <div id="installPop" class="install-pop"><div class="install-top"><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
