@@ -1029,6 +1029,19 @@ window.selectPart = function(cid, pnum) {
   }
 };
 
+
+/* three-step-day-js */
+window.switchCheckin = function(cid, pnum, slot) {
+  var wrap = document.getElementById("ci_wrap_" + cid + "_" + pnum);
+  if (!wrap) return;
+  wrap.querySelectorAll(".ci-btn").forEach(function(b) {
+    b.classList.toggle("active", b.getAttribute("data-slot") === slot);
+  });
+  wrap.querySelectorAll(".ci-panel").forEach(function(p) {
+    p.classList.toggle("active", p.getAttribute("data-slot") === slot);
+  });
+};
+
 </script>
 <div id="installPop" class="install-pop"><div class="install-top"><div><strong style="display:block;font-size:1em;">Add App to Your Home Screen</strong><span class="muted" style="font-size:0.84em;">Read offline &amp; keep your place in one tap.</span></div><button class="install-close" onclick="dismissInstall()">&times;</button></div><div id="installBody" class="install-steps"></div></div>
 </body>
