@@ -557,6 +557,14 @@
 .watch-check-row:last-child{border-bottom:none}
 .watch-check-row input{margin-top:4px;transform:scale(1.15)}
 </style>
+<style id='ssc-flip-lock'>
+html body .dist-card[onclick] { cursor: pointer !important; transition: border-color .15s ease !important; }
+html body .dist-card[onclick]:hover { border-color: var(--accent) !important; }
+html body .dist-card .dist-flip-ans { display: none !important; margin-top: 10px !important; }
+html body .dist-card.revealed .dist-flip-ans { display: block !important; }
+html body .dist-card.revealed .dist-tap-hint { display: none !important; }
+.dist-tap-hint { float: right; font-size: 0.85em; font-weight: 800; opacity: 0.9; }
+</style>
 </head>
 <body>
   <header class="topbar" style="padding:10px 14px;">
