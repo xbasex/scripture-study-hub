@@ -1,4 +1,4 @@
-const CACHE = 'ssc-v-20261205192724';
+const CACHE = 'ssc-v-20261205192800';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
