@@ -620,10 +620,19 @@ html body .greek-card.revealed .greek-tap-hint { display: none !important; }
     <button class="pill-opt" data-fscale="1.28" onclick="setFontScale(1.28)">Extra Large</button>
   </div>
   <div class="drawer-row">
-    <strong>Theme:</strong>
-    <button type="button" class="swatch-btn" data-theme="" onclick="setTheme('')"><span class="swatch-dot" style="background:#FAF8F5;border-color:#2C5E4F;"></span><span>Warm Parchment</span></button>
-    <button type="button" class="swatch-btn" data-theme="theme-crisp" onclick="setTheme('theme-crisp')"><span class="swatch-dot" style="background:#F5F7FA;border-color:#36568C;"></span><span>Pure Crisp</span></button>
-    <button type="button" class="swatch-btn" data-theme="theme-dark" onclick="setTheme('theme-dark')"><span class="swatch-dot" style="background:#14181B;border-color:#4DA389;"></span><span>Evening Dark</span></button>
+    <strong>Layout Style:</strong>
+    <button type="button" class="pill-opt" data-lay="lay-glass" onclick="setLayoutStyle('lay-glass')">Modern Pill</button>
+    <button type="button" class="pill-opt" data-lay="lay-sleek" onclick="setLayoutStyle('lay-sleek')">Sleek Minimal</button>
+    <button type="button" class="pill-opt" data-lay="lay-bold" onclick="setLayoutStyle('lay-bold')">Bold Editorial</button>
+  </div>
+  <div class="drawer-row">
+    <strong>Color Theme:</strong>
+    <button type="button" class="swatch-btn" data-theme="" onclick="setTheme('')"><span class="swatch-dot" style="background:#2C5E4F;"></span><span>Sage &amp; Sand</span></button>
+    <button type="button" class="swatch-btn" data-theme="pal-teal" onclick="setTheme('pal-teal')"><span class="swatch-dot" style="background:#0D9488;"></span><span>Ocean Teal</span></button>
+    <button type="button" class="swatch-btn" data-theme="pal-indigo" onclick="setTheme('pal-indigo')"><span class="swatch-dot" style="background:#4338CA;"></span><span>Modern Indigo</span></button>
+    <button type="button" class="swatch-btn" data-theme="pal-nordic" onclick="setTheme('pal-nordic')"><span class="swatch-dot" style="background:#2563EB;"></span><span>Nordic Blue</span></button>
+    <button type="button" class="swatch-btn" data-theme="pal-slate-dark" onclick="setTheme('pal-slate-dark')"><span class="swatch-dot" style="background:#0B1120;border-color:#2DD4BF;"></span><span>Slate Dark</span></button>
+    <button type="button" class="swatch-btn" data-theme="pal-midnight-indigo" onclick="setTheme('pal-midnight-indigo')"><span class="swatch-dot" style="background:#090D1C;border-color:#818CF8;"></span><span>Midnight Dark</span></button>
   </div>
   <div class="drawer-row">
     <strong>App &amp; Notes:</strong>
@@ -1627,6 +1636,35 @@ window.togglePhaseMem = function(mid, btn) {
     el.textContent = full; btn.textContent = "Hide Key Words"; btn.dataset.stage = "0";
   }
 };
+</script>
+<style id='ssc-user-studio-css'>
+html body #homeSpotlight,html body .spotlight-card{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%)!important;border-color:rgba(255,255,255,.22)!important}
+html body.lay-glass .card-panel,html body.lay-glass .chapter-hero,html body.lay-glass .day-card{border-radius:24px!important;box-shadow:0 12px 32px rgba(0,0,0,.07)!important;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--border))!important}
+html body.lay-glass .tab-btn,html body.lay-glass .phase-btn,html body.lay-glass .step-pill,html body.lay-glass .btn-primary,html body.lay-glass .btn-secondary{border-radius:999px!important}
+html body.lay-sleek .card-panel,html body.lay-sleek .chapter-hero{border-radius:10px!important;box-shadow:none!important;border:1px solid var(--border)!important;border-left:1px solid var(--border)!important;padding:22px!important}
+html body.lay-sleek .tab-bar,html body.lay-sleek .phase-bar{border-radius:8px!important;background:var(--surface)!important}
+html body.lay-bold .card-panel{border-radius:16px!important;border-left:6px solid var(--accent)!important;box-shadow:0 10px 26px rgba(0,0,0,.08)!important}
+html body.lay-bold .chapter-hero{border-top:5px solid var(--accent)!important}
+html body.pal-teal{--bg:#EEF7F7;--surface:#FFFFFF;--surface-alt:#DFF0F0;--text:#0D282C;--muted:#46696E;--accent:#0D9488;--accent-dark:#115E59;--accent-soft:#CCFBF1;--border:#C4DFDF;--gold:#D97706}
+html body.pal-indigo{--bg:#F2F4FC;--surface:#FFFFFF;--surface-alt:#E4E8F8;--text:#161C38;--muted:#4E597D;--accent:#4338CA;--accent-dark:#312E81;--accent-soft:#E0E7FF;--border:#CFD8F2;--gold:#D97706}
+html body.pal-nordic{--bg:#F1F5F9;--surface:#FFFFFF;--surface-alt:#E2E8F0;--text:#0F172A;--muted:#475569;--accent:#2563EB;--accent-dark:#1E3A8A;--accent-soft:#DBEAFE;--border:#CBD5E1;--gold:#B45309}
+html body.pal-slate-dark{--bg:#0B1120;--surface:#162033;--surface-alt:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--accent:#2DD4BF;--accent-dark:#0F766E;--accent-soft:#134E4A;--border:#2D3B52;--gold:#FBBF24;--warn-bg:#3B181E;--warn-border:#7F1D1D;--warn-text:#FCA5A5}
+html body.pal-midnight-indigo{--bg:#090D1C;--surface:#131A33;--surface-alt:#1B2447;--text:#EEF2FF;--muted:#94A3C4;--accent:#818CF8;--accent-dark:#4338CA;--accent-soft:#1E1B4B;--border:#2A3663;--gold:#F59E0B;--warn-bg:#361822;--warn-border:#7F1D1D;--warn-text:#FDA4AF}
+</style>
+<script id='ssc-user-studio-js'>
+(function(){
+  var PALS=['theme-dark','theme-crisp','pal-teal','pal-indigo','pal-nordic','pal-slate-dark','pal-midnight-indigo'],LAYS=['lay-glass','lay-sleek','lay-bold'];
+  window.applyAppearance=function(){
+    var pal=localStorage.getItem('ssc_theme')||'',lay=localStorage.getItem('ssc_layout')||'lay-glass';
+    document.body.classList.remove.apply(document.body.classList,PALS.concat(LAYS));
+    if(pal)document.body.classList.add(pal);if(lay)document.body.classList.add(lay);
+    document.querySelectorAll('.swatch-btn').forEach(function(b){b.classList.toggle('active',(b.getAttribute('data-theme')||'')===pal)});
+    document.querySelectorAll('.pill-opt[data-lay]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lay')===lay)});
+  };
+  window.setTheme=function(c){localStorage.setItem('ssc_theme',c||'');window.applyAppearance();};
+  window.setLayoutStyle=function(l){localStorage.setItem('ssc_layout',l||'lay-glass');window.applyAppearance();};
+  window.applyAppearance();document.addEventListener('DOMContentLoaded',function(){setTimeout(window.applyAppearance,30);});
+})();
 </script>
 </body>
 </html>
