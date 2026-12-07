@@ -620,12 +620,6 @@ html body .greek-card.revealed .greek-tap-hint { display: none !important; }
     <button class="pill-opt" data-fscale="1.28" onclick="setFontScale(1.28)">Extra Large</button>
   </div>
   <div class="drawer-row">
-    <strong>Layout:</strong>
-    <button type="button" class="pill-opt" data-lay="lay-glass" onclick="setLayoutStyle('lay-glass')">Modern Pill</button>
-    <button type="button" class="pill-opt" data-lay="lay-sleek" onclick="setLayoutStyle('lay-sleek')">Sleek Minimal</button>
-    <button type="button" class="pill-opt" data-lay="lay-bold" onclick="setLayoutStyle('lay-bold')">Bold Editorial</button>
-  </div>
-  <div class="drawer-row">
     <strong>Surface:</strong>
     <button type="button" class="pill-opt" data-surf="" onclick="setTheme('')">Warm Parchment</button>
     <button type="button" class="pill-opt" data-surf="theme-crisp" onclick="setTheme('theme-crisp')">Pure Crisp</button>
@@ -638,7 +632,10 @@ html body .greek-card.revealed .greek-tap-hint { display: none !important; }
     <button type="button" class="color-dot-btn" aria-label="Sapphire" data-acc="acc-sapphire" style="background:#255499;" onclick="setAccentColor('acc-sapphire')"></button>
     <button type="button" class="color-dot-btn" aria-label="Twilight Indigo" data-acc="acc-indigo" style="background:#4F46E5;" onclick="setAccentColor('acc-indigo')"></button>
     <button type="button" class="color-dot-btn" aria-label="Mulberry Wine" data-acc="acc-mulberry" style="background:#881337;" onclick="setAccentColor('acc-mulberry')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Crimson Berry" data-acc="acc-berry" style="background:#BE123C;" onclick="setAccentColor('acc-berry')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Warm Terracotta" data-acc="acc-terracotta" style="background:#B84A39;" onclick="setAccentColor('acc-terracotta')"></button>
     <button type="button" class="color-dot-btn" aria-label="Copper Clay" data-acc="acc-copper" style="background:#9A3412;" onclick="setAccentColor('acc-copper')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Harvest Gold" data-acc="acc-gold" style="background:#A16207;" onclick="setAccentColor('acc-gold')"></button>
     <button type="button" class="color-dot-btn" aria-label="Graphite" data-acc="acc-graphite" style="background:#1E293B;" onclick="setAccentColor('acc-graphite')"></button>
   </div>
   <div class="drawer-row">
@@ -1703,6 +1700,14 @@ html body.theme-dark.acc-mulberry { --accent:#FB7185; --accent-dark:#9F1239; --s
 
 html body.acc-copper { --accent:#9A3412; --accent-dark:#7C2D12; --spot-bg:#9A3412; --spot-btn-txt:#7C2D12; }
 html body.theme-dark.acc-copper { --accent:#FB923C; --accent-dark:#C2410C; --spot-bg:#8A2E10; --spot-btn-txt:#63200A; }
+
+
+html body.acc-terracotta { --accent:#B84A39; --accent-dark:#8C3426; --spot-bg:#B84A39; --spot-btn-txt:#8C3426; }
+html body.theme-dark.acc-terracotta { --accent:#F28B7D; --accent-dark:#B84A39; --spot-bg:#9E3C2D; --spot-btn-txt:#7A2A1E; }
+html body.acc-gold { --accent:#A16207; --accent-dark:#713F12; --spot-bg:#A16207; --spot-btn-txt:#713F12; }
+html body.theme-dark.acc-gold { --accent:#FBBF24; --accent-dark:#A16207; --spot-bg:#92400E; --spot-btn-txt:#713F12; }
+html body.acc-berry { --accent:#BE123C; --accent-dark:#881337; --spot-bg:#BE123C; --spot-btn-txt:#881337; }
+html body.theme-dark.acc-berry { --accent:#FB7185; --accent-dark:#BE123C; --spot-bg:#9F1239; --spot-btn-txt:#6B0F2B; }
 
 html body.acc-graphite { --accent:#334155; --accent-dark:#0F172A; --spot-bg:#1E293B; --spot-btn-txt:#0F172A; }
 html body.theme-dark.acc-graphite { --accent:#CBD5E1; --accent-dark:#475569; --spot-bg:#273449; --spot-btn-txt:#0F172A; }
