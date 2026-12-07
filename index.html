@@ -633,12 +633,13 @@ html body .greek-card.revealed .greek-tap-hint { display: none !important; }
   </div>
   <div class="drawer-row">
     <strong>Color:</strong>
-    <button type="button" class="color-dot-btn" aria-label="Forest Sage" data-acc="" style="background:#245848;" onclick="setAccentColor('')"></button>
-    <button type="button" class="color-dot-btn" aria-label="Warm Terracotta" data-acc="acc-terracotta" style="background:#B84A39;" onclick="setAccentColor('acc-terracotta')"></button>
-    <button type="button" class="color-dot-btn" aria-label="Cobalt Blue" data-acc="acc-cobalt" style="background:#1D4ED8;" onclick="setAccentColor('acc-cobalt')"></button>
-    <button type="button" class="color-dot-btn" aria-label="Harvest Gold" data-acc="acc-gold" style="background:#A16207;" onclick="setAccentColor('acc-gold')"></button>
-    <button type="button" class="color-dot-btn" aria-label="Crimson Berry" data-acc="acc-berry" style="background:#9F1239;" onclick="setAccentColor('acc-berry')"></button>
-    <button type="button" class="color-dot-btn" aria-label="Charcoal Slate" data-acc="acc-slate" style="background:#334155;" onclick="setAccentColor('acc-slate')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Evergreen" data-acc="" style="background:#1E5647;" onclick="setAccentColor('')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Deep Teal" data-acc="acc-teal" style="background:#0F766E;" onclick="setAccentColor('acc-teal')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Sapphire" data-acc="acc-sapphire" style="background:#255499;" onclick="setAccentColor('acc-sapphire')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Twilight Indigo" data-acc="acc-indigo" style="background:#4F46E5;" onclick="setAccentColor('acc-indigo')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Mulberry Wine" data-acc="acc-mulberry" style="background:#881337;" onclick="setAccentColor('acc-mulberry')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Copper Clay" data-acc="acc-copper" style="background:#9A3412;" onclick="setAccentColor('acc-copper')"></button>
+    <button type="button" class="color-dot-btn" aria-label="Graphite" data-acc="acc-graphite" style="background:#1E293B;" onclick="setAccentColor('acc-graphite')"></button>
   </div>
   <div class="drawer-row">
     <strong>App &amp; Notes:</strong>
@@ -1669,7 +1670,7 @@ html body.theme-dark.acc-plum{--accent:#A78BFA;--accent-dark:#5B21B6;--accent-so
 </style>
 <script id='ssc-user-studio-js'>
 (function(){
-  var SURFS=['theme-crisp','theme-dark'],ACCS=['acc-teal','acc-indigo','acc-blue','acc-amber','acc-plum','acc-terracotta','acc-cobalt','acc-gold','acc-berry','acc-slate'],LAYS=['lay-glass','lay-sleek','lay-bold'];
+  var SURFS=['theme-crisp','theme-dark'],ACCS=['acc-teal','acc-sapphire','acc-indigo','acc-mulberry','acc-copper','acc-graphite','acc-blue','acc-amber','acc-plum','acc-terracotta','acc-cobalt','acc-gold','acc-berry','acc-slate'],LAYS=['lay-glass','lay-sleek','lay-bold'];
   window.applyAppearance=function(){
     var surf=localStorage.getItem('ssc_theme')||'',acc=localStorage.getItem('ssc_accent')||'',lay=localStorage.getItem('ssc_layout')||'lay-glass';
     document.body.classList.remove.apply(document.body.classList,SURFS.concat(ACCS).concat(LAYS));
@@ -1685,17 +1686,26 @@ html body.theme-dark.acc-plum{--accent:#A78BFA;--accent-dark:#5B21B6;--accent-so
 })();
 </script>
 <style id='ssc-spot-solid'>
-:root { --spot-bg: #245848; --spot-btn-txt: #183D32; }
-html body.acc-terracotta { --accent:#B84A39; --accent-dark:#8C3426; --accent-soft:#FBECE9; --spot-bg:#B84A39; --spot-btn-txt:#8C3426; }
-html body.theme-dark.acc-terracotta { --accent:#F28B7D; --accent-dark:#B84A39; --accent-soft:#361E1A; --spot-bg:#9E3C2D; --spot-btn-txt:#7A2A1E; }
-html body.acc-cobalt { --accent:#1D4ED8; --accent-dark:#1E3A8A; --accent-soft:#DBEAFE; --spot-bg:#1D4ED8; --spot-btn-txt:#1E3A8A; }
-html body.theme-dark.acc-cobalt { --accent:#60A5FA; --accent-dark:#1D4ED8; --accent-soft:#172554; --spot-bg:#1E40AF; --spot-btn-txt:#1E3A8A; }
-html body.acc-gold { --accent:#A16207; --accent-dark:#713F12; --accent-soft:#FEF3C7; --spot-bg:#A16207; --spot-btn-txt:#713F12; }
-html body.theme-dark.acc-gold { --accent:#FBBF24; --accent-dark:#A16207; --accent-soft:#362810; --spot-bg:#92400E; --spot-btn-txt:#713F12; }
-html body.acc-berry { --accent:#9F1239; --accent-dark:#881337; --accent-soft:#FFE4E6; --spot-bg:#9F1239; --spot-btn-txt:#881337; }
-html body.theme-dark.acc-berry { --accent:#FB7185; --accent-dark:#9F1239; --accent-soft:#381620; --spot-bg:#881337; --spot-btn-txt:#6B0F2B; }
-html body.acc-slate { --accent:#334155; --accent-dark:#1E293B; --accent-soft:#E2E8F0; --spot-bg:#334155; --spot-btn-txt:#1E293B; }
-html body.theme-dark.acc-slate { --accent:#94A3B8; --accent-dark:#475569; --accent-soft:#1E293B; --spot-bg:#334155; --spot-btn-txt:#0F172A; }
+:root { --accent:#1E5647; --accent-dark:#143D32; --accent-soft:color-mix(in srgb,var(--accent) 11%,var(--surface)); --spot-bg:#1E5647; --spot-btn-txt:#143D32; }
+html body.theme-dark { --accent:#4ADE80; --accent-dark:#166534; --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--surface)); --spot-bg:#18493B; --spot-btn-txt:#11362B; }
+
+html body.acc-teal { --accent:#0F766E; --accent-dark:#115E59; --spot-bg:#0F766E; --spot-btn-txt:#115E59; }
+html body.theme-dark.acc-teal { --accent:#2DD4BF; --accent-dark:#0F766E; --spot-bg:#115E59; --spot-btn-txt:#0D4A46; }
+
+html body.acc-sapphire { --accent:#255499; --accent-dark:#1B3E73; --spot-bg:#255499; --spot-btn-txt:#1B3E73; }
+html body.theme-dark.acc-sapphire { --accent:#60A5FA; --accent-dark:#1D4ED8; --spot-bg:#1E447D; --spot-btn-txt:#15315C; }
+
+html body.acc-indigo { --accent:#4F46E5; --accent-dark:#3730A3; --spot-bg:#4F46E5; --spot-btn-txt:#3730A3; }
+html body.theme-dark.acc-indigo { --accent:#818CF8; --accent-dark:#4338CA; --spot-bg:#3730A3; --spot-btn-txt:#272178; }
+
+html body.acc-mulberry { --accent:#881337; --accent-dark:#630D28; --spot-bg:#881337; --spot-btn-txt:#630D28; }
+html body.theme-dark.acc-mulberry { --accent:#FB7185; --accent-dark:#9F1239; --spot-bg:#7A1132; --spot-btn-txt:#570B23; }
+
+html body.acc-copper { --accent:#9A3412; --accent-dark:#7C2D12; --spot-bg:#9A3412; --spot-btn-txt:#7C2D12; }
+html body.theme-dark.acc-copper { --accent:#FB923C; --accent-dark:#C2410C; --spot-bg:#8A2E10; --spot-btn-txt:#63200A; }
+
+html body.acc-graphite { --accent:#334155; --accent-dark:#0F172A; --spot-bg:#1E293B; --spot-btn-txt:#0F172A; }
+html body.theme-dark.acc-graphite { --accent:#CBD5E1; --accent-dark:#475569; --spot-bg:#273449; --spot-btn-txt:#0F172A; }
 
 html body #view_home #homeSpotlight, html body #homeSpotlight, html body .spotlight-card {
   background: var(--spot-bg) !important; background-color: var(--spot-bg) !important; background-image: none !important;
