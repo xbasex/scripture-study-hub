@@ -1722,12 +1722,21 @@ html body #homeSpotlight #spotBtn, html body .spotlight-card .btn-primary { back
 </style>
 <script id='ssc-auto-week'>
 (function(){
-  function enforceCurrentWeek() {
+  function findRomansSection(chNum) {
+    var secs = document.querySelectorAll("[id^='view_ch_']");
+    for (var i = 0; i < secs.length; i++) {
+      var ey = secs[i].querySelector(".chapter-hero .eyebrow");
+      if (ey && new RegExp("ROMANS\\s*\\u2022\\s*CHAPTER\\s+" + chNum + "\\b", "i").test(ey.textContent)) return secs[i];
+    }
+    return document.getElementById("view_ch_rom" + chNum) || document.getElementById("view_ch_romans_0" + chNum) || document.getElementById("view_ch_romans_" + chNum);
+  }
+  window.enforceCurrentWeek = function() {
     var BASE_MON = new Date("2026-12-07T00:00:00-05:00").getTime();
     var weeksPassed = Math.max(0, Math.floor((Date.now() - BASE_MON) / 604800000));
-    var targetCh = 7 + weeksPassed, targetCid = "rom" + targetCh;
-    var targetSec = document.getElementById("view_ch_" + targetCid);
+    var targetCh = 7 + weeksPassed;
+    var targetSec = findRomansSection(targetCh);
     if (!targetSec) return;
+    var targetCid = targetSec.id.replace(/^view_ch_/, "");
     document.querySelectorAll(".badge-cur").forEach(function(b) {
       var btn = b.closest("button");
       b.style.display = (btn && (btn.getAttribute("onclick") || "").indexOf("ch_" + targetCid) !== -1) ? "" : "none";
@@ -1748,12 +1757,17 @@ html body #homeSpotlight #spotBtn, html body .spotlight-card .btn-primary { back
       } catch(e) {}
       var subEl = document.getElementById("spotSub"), btnEl = document.getElementById("spotBtn");
       if (ttlEl) ttlEl.textContent = chTitle;
-      if (subEl) subEl.textContent = "Day 1 • Check-In 1: Read & Observe (2–5 min).";
+      if (subEl) subEl.textContent = "Day 1 \u2022 Check-In 1: Read & Observe (2\u20135 min).";
       if (btnEl) btnEl.setAttribute("onclick", "openView('ch_" + targetCid + "')");
     }
-  }
-  enforceCurrentWeek();
-  document.addEventListener("DOMContentLoaded", function() { enforceCurrentWeek(); setTimeout(enforceCurrentWeek, 250); });
+  };
+  var prevOpenView = window.openView;
+  window.openView = function(id, skip) {
+    if (typeof prevOpenView === "function") prevOpenView(id, skip);
+    if (!id || String(id).replace(/^view_/, "") === "home") window.enforceCurrentWeek();
+  };
+  window.enforceCurrentWeek();
+  document.addEventListener("DOMContentLoaded", function() { window.enforceCurrentWeek(); setTimeout(window.enforceCurrentWeek, 350); });
 })();
 </script>
 </body>
