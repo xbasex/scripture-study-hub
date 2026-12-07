@@ -1684,5 +1684,40 @@ html body.theme-dark.acc-plum{--accent:#A78BFA;--accent-dark:#5B21B6;--accent-so
   window.applyAppearance();document.addEventListener('DOMContentLoaded',function(){setTimeout(window.applyAppearance,30);});
 })();
 </script>
+<style id='ssc-spot-solid'>
+:root { --spot-bg: #2C5E4F; --spot-btn-txt: #1F453A; }
+html body.acc-teal { --spot-bg: #0D9488; --spot-btn-txt: #115E59; }
+html body.acc-indigo { --spot-bg: #4338CA; --spot-btn-txt: #312E81; }
+html body.acc-blue { --spot-bg: #2563EB; --spot-btn-txt: #1E3A8A; }
+html body.acc-amber { --spot-bg: #B45309; --spot-btn-txt: #78350F; }
+html body.acc-plum { --spot-bg: #7C3AED; --spot-btn-txt: #4C1D95; }
+
+html body #view_home #homeSpotlight,
+html body #homeSpotlight,
+html body .spotlight-card {
+  background: var(--spot-bg) !important;
+  background-color: var(--spot-bg) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22) !important;
+}
+html body #homeSpotlight .eyebrow,
+html body .spotlight-card .eyebrow { color: rgba(255, 255, 255, 0.88) !important; opacity: 1 !important; }
+html body #homeSpotlight h2,
+html body #spotTitle,
+html body .spotlight-card h2 { color: #FFFFFF !important; }
+html body #homeSpotlight p,
+html body #spotSub,
+html body .spotlight-card p { color: rgba(255, 255, 255, 0.95) !important; }
+html body #homeSpotlight #spotBtn,
+html body .spotlight-card .btn-primary {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: var(--spot-btn-txt) !important;
+  font-weight: 800 !important;
+  border: 0 !important;
+}
+</style>
 </body>
 </html>
