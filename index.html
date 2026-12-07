@@ -1734,22 +1734,26 @@ html body #homeSpotlight #spotBtn, html body .spotlight-card .btn-primary { back
     });
     var spot = null;
     try { spot = JSON.parse(localStorage.getItem("ssc_last_spot") || "null"); } catch(e) {}
-    var mOld = spot && spot.cid ? String(spot.cid).match(/^rom(?:ans_)?0*(\d+)$/i) : null;
-    if (!spot || !spot.cid || (mOld && Number(mOld[1]) < targetCh)) {
+    var ttlEl = document.getElementById("spotTitle");
+    var curTxt = (spot && spot.title ? spot.title : "") + " " + (ttlEl ? ttlEl.textContent : "");
+    var mCid = spot && spot.cid ? String(spot.cid).match(/^(?:ch_)?rom(?:ans_)?0*(\d+)$/i) : null;
+    var mTxt = curTxt.match(/Romans\s+(\d+)/i);
+    var oldNum = mCid ? Number(mCid[1]) : (mTxt ? Number(mTxt[1]) : 0);
+    if (!spot || !spot.cid || (oldNum > 0 && oldNum < targetCh)) {
       var h1 = targetSec.querySelector("h1");
       var chTitle = "Romans " + targetCh + ": " + (h1 ? h1.textContent.trim() : "");
       try {
         localStorage.setItem("ssc_last_spot", JSON.stringify({ cid: targetCid, pnum: 1, ph: 1, title: chTitle }));
         localStorage.setItem("ssc_last_ch", targetCid);
       } catch(e) {}
-      var ttl = document.getElementById("spotTitle"), sub = document.getElementById("spotSub"), btn = document.getElementById("spotBtn");
-      if (ttl) ttl.textContent = chTitle;
-      if (sub) sub.textContent = "Day 1 • Check-In 1: Read & Observe (2–5 min).";
-      if (btn) btn.setAttribute("onclick", "openView('ch_" + targetCid + "')");
+      var subEl = document.getElementById("spotSub"), btnEl = document.getElementById("spotBtn");
+      if (ttlEl) ttlEl.textContent = chTitle;
+      if (subEl) subEl.textContent = "Day 1 • Check-In 1: Read & Observe (2–5 min).";
+      if (btnEl) btnEl.setAttribute("onclick", "openView('ch_" + targetCid + "')");
     }
   }
   enforceCurrentWeek();
-  document.addEventListener("DOMContentLoaded", function() { enforceCurrentWeek(); setTimeout(enforceCurrentWeek, 120); });
+  document.addEventListener("DOMContentLoaded", function() { enforceCurrentWeek(); setTimeout(enforceCurrentWeek, 250); });
 })();
 </script>
 </body>
